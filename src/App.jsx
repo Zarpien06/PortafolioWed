@@ -154,7 +154,7 @@ const Portfolio = () => {
                 <button
                   onClick={() => setIsDark(!isDark)}
                   className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
-                >
+                >f
                   {isDark ? <Sun size={20} /> : <Moon size={20} />}
                 </button>
                 <button
@@ -206,7 +206,7 @@ const Portfolio = () => {
                 </h1>
                 
                 <h2 className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300">
-                  Full Stack Developer • 19 años • Bogotá, Colombia
+                  Full Stack Developer • 20 años • Bogotá, Colombia
                 </h2>
                 
                 <div className="flex flex-wrap gap-4 text-sm">
