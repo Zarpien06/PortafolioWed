@@ -281,11 +281,17 @@ const Portfolio = () => {
                 Hola, soy <span className="text-blue-600 dark:text-blue-400">Oscar Cruz</span>
               </h2>
               
-              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                Soy un desarrollador full stack de <strong>19 años</strong> apasionado por crear soluciones digitales que marquen la diferencia. 
-                Actualmente estudio <strong>Análisis y Desarrollo de Software en el SENA</strong> y complemento mi formación con proyectos reales 
+              <div className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed space-y-4">
+              <p>
+                Soy un desarrollador full stack de <strong>20 años</strong> apasionado por crear soluciones digitales que marquen la diferencia.
+                Actualmente estudio <strong>Análisis y Desarrollo de Software en el SENA</strong> y complemento mi formación con proyectos reales
                 que combinan tecnologías modernas, diseño funcional y código limpio.
-              </p>
+             </p>
+
+             <p>
+              He trabajado como desarrollador en <strong>Editorial Planeta Colombiana</strong>, donde participé en el desarrollo de una aplicación móvil en <strong>Flutter</strong> para la <strong>FILBo (Feria Internacional del Libro de Bogotá)</strong>, además de un software interno para el área de cartera enfocado en la gestión y optimización de procesos financieros.
+             </p>
+            </div>
               
               <div className="grid md:grid-cols-3 gap-8 mt-12">
                 <div className="p-6 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-2xl">
