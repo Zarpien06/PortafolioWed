@@ -48,6 +48,8 @@ const Portfolio = () => {
     { name: 'Node.js', level: 85, icon: '🟢' },
     { name: 'Flask', level: 90, icon: '🐍' },
     { name: 'PostgreSQL', level: 85, icon: '🐘' },
+    { name: 'Flutter', level: 95, icon: '💙' },
+    { name: 'PHP', level: 80, icon: '🟣' },
     { name: 'Supabase', level: 80, icon: '⚡' }
   ];
 
