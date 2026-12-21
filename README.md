@@ -1,12 +1,59 @@
-# React + Vite
+# Oscar Cruz · Portafolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Español](https://oscarcruzdev.netlify.app/) · [English](https://oscarcruzdev.netlify.app/en/) · [GitHub](https://github.com/Zarpien06) · [Credly](https://www.credly.com/users/oscar-cruz.bacef29c/badges/credly)
 
-Currently, two official plugins are available:
+![Oscar Cruz, desarrollador full stack en Bogotá](public/social-es.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Portafolio personal bilingüe con experiencia, proyectos, formación y una hoja de vida de una página por idioma. Las fichas de trabajo interno utilizan ilustraciones con datos de ejemplo.
 
-## Expanding the ESLint configuration
+## Desarrollo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Con Node.js 22.12 o posterior y npm, instala las dependencias y abre el servidor local.
+
+```sh
+npm ci
+npm run dev
+```
+
+La dirección local predeterminada es [localhost:5173](http://localhost:5173). El comando reconstruye las páginas al cambiar módulos importados por el generador. Para cambios en la plantilla, el CSS o recursos públicos, reinicia el comando y recarga la página.
+
+## Verificación
+
+```sh
+npm run lint
+npm test
+npx playwright install chromium
+npm run test:browser
+npm run preview
+```
+
+- `npm test` compila el sitio, revisa rutas, enlaces internos, etiquetas canónicas, traducciones, datos estructurados, mapa del sitio y la extensión de los PDF.
+- `npm run test:browser` usa la última compilación en el puerto 4187. Comprueba anchos de pantalla, navegación, cambio de tema e idioma, teclado, filtros, copia del correo y descarga del CV. También ejecuta reglas automáticas de accesibilidad con axe. Se puede indicar un Chromium local mediante `CHROMIUM_PATH`.
+- Las pruebas automáticas se complementan con revisión visual y navegación manual.
+
+## Edición
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `src/content.js` | Perfil, experiencia, enlaces públicos, credenciales y avisos de privacidad |
+| `src/projects.js` | Catálogo en dos idiomas. Los tres primeros proyectos aparecen en la portada y en el CV |
+| `src/App.jsx` y `src/Artwork.jsx` | Componentes de página e ilustraciones SVG |
+| `src/index.css` | Temas, tipografía, diseño adaptable y preferencias de movimiento |
+| `src/main.js` y `public/theme.js` | Navegación, preferencias locales, búsqueda y portapapeles |
+| `scripts/site.jsx` | HTML, metadatos, datos estructurados, alternativos de idioma y sitemap |
+| `scripts/resume.js` | Composición de los PDF y enlaces de contacto |
+| `netlify.toml` | Entorno de compilación, redirecciones y cabeceras |
+
+Para agregar un proyecto, usa un identificador estable, escribe ambas versiones del caso y define una portada en `Artwork.jsx`. Incluye un repositorio solo si es público. Revisa los títulos, los enlaces y las dos hojas de vida antes de publicar.
+
+## Publicación y búsquedas
+
+Netlify ejecuta `npm run build` y publica `dist/`. React genera el HTML en la compilación y Vite prepara los recursos. Las páginas se leen sin ejecutar JavaScript. Cada proyecto cuenta con su propia URL y enlaces a la versión equivalente en el otro idioma. Las vistas previas de Netlify llevan `noindex`.
+
+El dominio de producción se define en `src/content.js` y se referencia en `public/robots.txt` y en el CV. Se conservan los métodos de verificación de Google. Tras publicar, revisa las URL principales y el mapa [sitemap.xml](https://oscarcruzdev.netlify.app/sitemap.xml) en las consolas de búsqueda. La verificación del dominio es independiente de la analítica de visitantes.
+
+## Recursos y privacidad
+
+El sitio utiliza fuentes locales DM Sans e IBM Plex Mono mediante Fontsource, iconos de Lucide y Simple Icons, y el contorno de Colombia de Natural Earth mediante world-atlas. Las licencias de las fuentes se copian en `dist/assets/`. El avatar 3D interpreta el diseño del avatar original del repositorio.
+
+El tema elegido se guarda en el navegador. El sitio enlaza directamente al correo y a los perfiles profesionales. No envía formularios a un servidor ni incorpora etiquetas de seguimiento. Si cambia el tratamiento de datos, revisa los avisos en ambos idiomas.
