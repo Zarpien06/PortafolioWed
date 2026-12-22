@@ -27,6 +27,12 @@ for (const lang of languages) {
     routes.set(url, { lang, key, html: read(url + 'index.html') })
   }
 }
+test('The drawer workaround is limited to Netlify PR previews', () => {
+  const expected = process.env.CONTEXT === 'deploy-preview'
+  for (const html of [read('/404.html'), ...Array.from(routes.values(), (page) => page.html)]) {
+    assert.equal(/<html [^>]*data-deploy-preview/.test(html), expected)
+  }
+})
 test('The sitemap lists all pages in both languages and only those pages', () => {
   const locations = [...read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
   assert.deepEqual(

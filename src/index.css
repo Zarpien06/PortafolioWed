@@ -10,6 +10,14 @@
   font-weight: 500;
   font-display: swap;
 }
+/* Netlify injects a fixed feedback frame in PR previews. Our self-only CSP
+   blocks its contents, leaving an empty rectangle over the footer. */
+html[data-deploy-preview] iframe[title='Netlify Drawer'][src^='https://app.netlify.com/'] {
+  width: 0 !important;
+  height: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 :root {
   color-scheme: dark;
   --bg: #0c0c10;

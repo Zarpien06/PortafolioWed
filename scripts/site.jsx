@@ -21,6 +21,7 @@ import { resume } from './resume.js'
 
 const dev = process.argv.includes('--dev')
 const indexable = !process.env.CONTEXT || process.env.CONTEXT === 'production'
+const previewAttribute = process.env.CONTEXT === 'deploy-preview' ? ' data-deploy-preview' : ''
 // Keep canonical links on the public domain. Preview images and PDF links must work before launch.
 const previewURL = process.env.DEPLOY_PRIME_URL
 const assetOrigin = !indexable && previewURL ? new URL(previewURL).origin : site
@@ -278,7 +279,7 @@ for (const lang of languages) {
     const body = renderToStaticMarkup(<App page={key} lang={lang} list={list} />)
     const preload = body.match(/^<link [^>]*>/)?.[0] ?? ''
     const html = template
-      .replace('lang="es"', 'lang="' + lang + '"')
+      .replace('lang="es"', 'lang="' + lang + '"' + previewAttribute)
       .replace('<!--head-->', () => preload + meta(lang, key, list))
       .replace('<!--content-->', () => body.slice(preload.length))
     await writeFile('dist' + route + (key === '404' ? '' : 'index.html'), html)
