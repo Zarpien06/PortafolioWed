@@ -51,6 +51,82 @@ export function getProjects(lang) {
       ),
     },
     {
+      id: 'pos',
+      type: 'web',
+      work: true,
+      simulation: true,
+      resume: t(
+        'Piloto de venta sin conexión. Prueba de carga con 1.000 facturas sin duplicados.',
+        'Offline POS pilot. The load test produced 1,000 invoices with no duplicates.',
+      ),
+      title: t('POS para ferias del libro', 'Book Fair POS'),
+      seoTitle: t(
+        'Punto de venta sin conexión con Laravel y React',
+        'Offline point of sale with Laravel and React',
+      ),
+      tools: [
+        'Laravel',
+        'React',
+        'C#',
+        'PHP',
+        '.NET',
+        'Inertia.js',
+        'Vite',
+        'Tailwind CSS',
+        'ECharts',
+        'Docker',
+        'Linux',
+        'MySQL',
+        'REST',
+      ],
+      summary: t(
+        'Modernización de un punto de venta que registra ventas sin conexión y las sincroniza al volver la red.',
+        'Modernizing a point of sale that records offline sales and syncs them when connectivity returns.',
+      ),
+      problem: t(
+        'En una feria del libro hay que preparar las cajas antes de abrir las puertas. Configurar cada equipo a mano consume tiempo y una caída de la red puede dejar ventas pendientes. ¿Cómo volver a enviarlas sin contarlas dos veces?',
+        'At a book fair, checkout stations need to be ready before the doors open. Manual setup takes time and network interruptions can leave sales pending. How can we resend them without counting them twice?',
+      ),
+      approach: t(
+        'Participo en la reescritura de una aplicación de PHP en Laravel, Inertia.js y React. Un agente en C# y .NET conecta los periféricos de caja y automatiza las actualizaciones. Preparamos los componentes de antemano para simplificar la instalación en cada feria.',
+        'I am helping rewrite a PHP application using Laravel, Inertia.js and React. A C# and .NET agent connects checkout hardware and automates updates. We package the components in advance to simplify setup at each fair.',
+      ),
+      design: t(
+        'La caja conserva las ventas pendientes. Cuando vuelve la red, una API REST permite reenviarlas e identificar las que ya se registraron. El equipo gestiona las cajas desde un panel con gráficos de ECharts y servicios en Docker sobre Linux.',
+        'The register keeps pending sales locally. Once the connection returns, a REST API accepts retries and recognizes sales that have already been recorded. The team manages the registers through a dashboard with ECharts visualizations and Docker services on Linux.',
+      ),
+      result: t(
+        'El sistema procesó 1.000 facturas sin duplicados en una prueba de carga. La plataforma está en fase piloto y seguimos validando la sincronización antes de ampliar el despliegue.',
+        'A load test with 1,000 sample invoices produced no duplicates. The platform is in pilot testing, and we are validating synchronization before a broader rollout.',
+      ),
+      related: 'datafono',
+    },
+    {
+      id: 'datafono',
+      type: 'mobile',
+      work: true,
+      title: t('Datáfono de feria', 'Book Fair Card Terminal'),
+      seoTitle: t('Datáfono en Flutter para pagos en ferias', 'Flutter card terminal app for book fairs'),
+      tools: ['Flutter', 'Dart', t('Pagos con tarjeta', 'Card payments')],
+      summary: t(
+        'Ajustes de promociones, validaciones de pagos con tarjeta y sincronización en una app de datáfono hecha en Flutter.',
+        'Changes to promotion rules, card payment checks and synchronization in a Flutter app for payment terminals.',
+      ),
+      problem: t(
+        'Al aplicar una promoción, el valor de la venta cambia. El datáfono debe validar el importe final y mantener el registro del pago al día.',
+        'A promotion changes the sale amount. The terminal needs to validate the final amount and keep the payment record up to date.',
+      ),
+      approach: t(
+        'Modifiqué la lógica que determina cuándo aplica un descuento. Ajusté las validaciones durante el pago con tarjeta y mejoré la sincronización de las transacciones en la aplicación Flutter existente.',
+        'I changed the rules that determine when a discount applies. I refined card payment checks and improved transaction synchronization in the existing Flutter app.',
+      ),
+      result: t(
+        'El flujo de cobro tiene en cuenta el total con descuento al validar el pago y sincronizar la operación.',
+        'The payment flow takes the discounted total into account when checking the payment and syncing the transaction.',
+      ),
+      related: 'pos',
+    },
+    {
       id: 'leyya',
       type: 'data',
       title: 'LeyYa Radar',
@@ -141,29 +217,6 @@ export function getProjects(lang) {
       result: t(
         'El conteo continúa en zonas sin cobertura y el equipo dispone de un registro para contrastar las existencias.',
         'Counting can continue without coverage, leaving a record for inventory reconciliation.',
-      ),
-    },
-    {
-      id: 'pos',
-      type: 'web',
-      work: true,
-      title: t('Punto de venta en ferias', 'Book Fair Point of Sale'),
-      tools: ['PHP', 'Laravel', 'MySQL', 'REST'],
-      summary: t(
-        'Gestión de ventas, promociones y sincronización para puntos de venta temporales.',
-        'Sales, promotions and synchronization for temporary retail locations.',
-      ),
-      problem: t(
-        'Una promoción por horario y una oferta por cantidad requieren condiciones distintas. En caja se necesita entender cuál se aplicó.',
-        'Time-based offers and volume discounts have different conditions. The cashier needs to see which one was applied.',
-      ),
-      approach: t(
-        'Trabajé en la lógica de descuentos y en la sincronización de las ventas. Probé combinaciones de cantidades y horarios para comprobar el total que ve el vendedor.',
-        'I worked on discount logic and sales synchronization. I tested combinations of quantities and times to check the total shown to the seller.',
-      ),
-      result: t(
-        'El flujo reúne el cálculo de la oferta y el registro de la venta para que el personal pueda revisar el importe durante la atención.',
-        'The flow brings promotion calculations and sales records together so staff can check the amount at checkout.',
       ),
     },
     {

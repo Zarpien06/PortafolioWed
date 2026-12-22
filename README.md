@@ -22,14 +22,20 @@ La dirección local predeterminada es [localhost:5173](http://localhost:5173). E
 ```sh
 npm run lint
 npm test
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:browser
 npm run preview
 ```
 
 - `npm test` compila el sitio, revisa rutas, enlaces internos, etiquetas canónicas, traducciones, datos estructurados, mapa del sitio y la extensión de los PDF.
-- `npm run test:browser` usa la última compilación en el puerto 4187. Comprueba anchos de pantalla, navegación, cambio de tema e idioma, teclado, filtros, copia del correo y descarga del CV. También ejecuta reglas automáticas de accesibilidad con axe. Se puede indicar un Chromium local mediante `CHROMIUM_PATH`.
+- `npm run test:browser` usa la última compilación en el puerto 4187 para Chromium. Para Firefox o WebKit, define la variable de entorno `BROWSER` como `firefox` o `webkit` y vuelve a ejecutar la misma prueba. Usan los puertos 4191 y 4192. Comprueba anchos de pantalla, navegación, cambio de tema e idioma, teclado, filtros, copia del correo y descarga del CV. También ejecuta reglas automáticas de accesibilidad con axe. Se puede indicar un Chromium local mediante `CHROMIUM_PATH`.
 - Las pruebas automáticas se complementan con revisión visual y navegación manual.
+
+## Simulador de punto de venta
+
+Abre `/demo/pos/` o `/en/demo/pos/` en el servidor local o en el despliegue. Selecciona Cumbre, registra la venta, conecta la caja y reenvía el recibo. También puedes registrar varias ventas antes de conectarte. Comprueba los contadores de pendientes y sincronizadas.
+
+El ejemplo funciona en memoria, con títulos y precios ficticios. El interruptor simula el estado de la conexión. La recarga borra la sesión y ningún dato se envía fuera de la página. Para explicar el caso sin JavaScript, las dos versiones incluyen texto y enlaces en el HTML.
 
 ## Edición
 
@@ -38,6 +44,8 @@ npm run preview
 | `src/content.js` | Perfil, experiencia, enlaces públicos, credenciales y avisos de privacidad |
 | `src/projects.js` | Catálogo en dos idiomas. Los tres primeros proyectos aparecen en la portada y en el CV |
 | `src/App.jsx` y `src/Artwork.jsx` | Componentes de página e ilustraciones SVG |
+| `src/Demo.jsx`, `src/Books.jsx` y `src/demo.css` | Simulador, portadas de libros y estilos |
+| `src/register.js` y `src/demo.js` | Reglas del ejemplo y controles del navegador |
 | `src/index.css` | Temas, tipografía, diseño adaptable y preferencias de movimiento |
 | `src/main.js` y `public/theme.js` | Navegación, preferencias locales, búsqueda y portapapeles |
 | `scripts/site.jsx` | HTML, metadatos, datos estructurados, alternativos de idioma y sitemap |
@@ -48,7 +56,7 @@ Para agregar un proyecto, usa un identificador estable, escribe ambas versiones 
 
 ## Publicación y búsquedas
 
-Netlify ejecuta `npm run build` y publica `dist/`. React genera el HTML en la compilación y Vite prepara los recursos. Las páginas se leen sin ejecutar JavaScript. Cada proyecto cuenta con su propia URL y enlaces a la versión equivalente en el otro idioma. Las vistas previas de Netlify llevan `noindex`.
+Netlify ejecuta `npm run build` y publica `dist/`. React genera el HTML en la compilación y Vite prepara los recursos. Las páginas se leen sin ejecutar JavaScript. Cada proyecto cuenta con su propia URL y enlaces a la versión equivalente en el otro idioma. Las vistas previas de Netlify llevan `noindex`. La dirección de las imágenes para redes y los enlaces del PDF se adapta a `DEPLOY_PRIME_URL` durante la revisión. Las URL canónicas y el sitemap apuntan al sitio de producción.
 
 El dominio de producción se define en `src/content.js` y se referencia en `public/robots.txt` y en el CV. Se conservan los métodos de verificación de Google. Tras publicar, revisa las URL principales y el mapa [sitemap.xml](https://oscarcruzdev.netlify.app/sitemap.xml) en las consolas de búsqueda. La verificación del dominio es independiente de la analítica de visitantes.
 

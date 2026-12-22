@@ -43,7 +43,9 @@ document.addEventListener('keydown', (event) => {
     menu.focus()
   }
 })
-matchMedia('(max-width:1030px)').addEventListener('change', () => toggleMenu(false))
+const narrow = matchMedia('(max-width:1030px)')
+if (narrow.addEventListener) narrow.addEventListener('change', () => toggleMenu(false))
+else narrow.addListener(() => toggleMenu(false))
 
 if (document.querySelector('.hero')) {
   const links = [...nav.querySelectorAll('a')]
@@ -51,12 +53,10 @@ if (document.querySelector('.hero')) {
   let active
   function markCurrent() {
     const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 3
-    const index = atEnd
-      ? links.length - 1
-      : Math.max(
-          0,
-          sections.findLastIndex((section) => section.getBoundingClientRect().top <= 140),
-        )
+    let index = links.length - 1
+    if (!atEnd) {
+      while (index > 0 && sections[index].getBoundingClientRect().top > 140) index--
+    }
     if (active === index) return
     active = index
     links.forEach((a, i) => {
@@ -114,8 +114,7 @@ if (search) {
     for (const { card, text } of items) {
       card.hidden =
         !(
-          filter === 'all' ||
-          (filter === 'demo' ? card.dataset.live === 'yes' : filter === card.dataset.type)
+          filter === 'all' || (filter === 'demo' ? card.dataset.live === 'yes' : filter === card.dataset.type)
         ) || !words.every((word) => text.includes(word))
       if (!card.hidden) visible++
     }
@@ -143,3 +142,5 @@ if (search) {
     showResults()
   }
 }
+
+if (document.querySelector('.pos-demo')) import('./demo.js')

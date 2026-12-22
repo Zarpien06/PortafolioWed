@@ -17,6 +17,7 @@ export const pathFor = (lang, key) => {
   if (key === 'home') return home(lang)
   if (key === 'archive') return archive(lang)
   if (key === 'policy') return policy(lang)
+  if (key === 'demo') return home(lang) + 'demo/pos/'
   if (key === '404') return '/404.html'
   return archive(lang) + key + '/'
 }
@@ -55,20 +56,20 @@ export function profile(lang) {
         company: 'Grupo Planeta',
         date: t('Sep 2026 – Actualidad', 'Sep 2026 – Present'),
         text: t(
-          'Desarrollo herramientas de inventario, soporte y producción para Editorial Planeta Colombiana. Combino el trabajo con los usuarios, las pruebas de software y la administración de servicios en Linux.',
-          'I develop tools for inventory, support and production at Editorial Planeta Colombiana. My work combines direct user support, software testing and Linux service administration.',
+          'Participo en la modernización del punto de venta para ferias con Laravel, React y C#. Desarrollo herramientas de inventario, soporte y producción para Editorial Planeta Colombiana y administro servicios en Linux.',
+          'I help modernize the point of sale for book fairs with Laravel, React and C#. I build inventory, support and production tools at Editorial Planeta Colombiana and manage Linux services.',
         ),
-        projects: ['activos-ti', 'inventario', 'produccion', 'pos'],
+        projects: ['pos', 'activos-ti', 'inventario', 'produccion'],
       },
       {
         role: t('Practicante de sistemas', 'IT Intern'),
         company: 'Grupo Planeta',
         date: t('Ene 2026 – Jul 2026', 'Jan 2026 – Jul 2026'),
         text: t(
-          'Desarrollé una aplicación de traspasos en Flutter para la Feria Internacional del Libro de Bogotá. También trabajé en la automatización de cartera para Colombia y Perú y probé flujos de pago con datáfonos.',
-          'I built a Flutter app for stock transfers at the Bogotá International Book Fair. I also worked on receivables automation for Colombia and Peru and tested card payment flows.',
+          'Desarrollé la app de traspasos para la FILBo. En la app del datáfono en Flutter ajusté promociones, validaciones de pagos con tarjeta y sincronización. También automaticé informes de cartera para Colombia y Perú.',
+          'I built a stock transfer app for the Bogotá International Book Fair. I updated promotion rules, card payment checks and synchronization in the Flutter payment terminal app, and automated receivables reports for Colombia and Peru.',
         ),
-        projects: ['traspasos', 'cartera'],
+        projects: ['traspasos', 'datafono', 'cartera'],
       },
       {
         role: t('Asesor de ventas', 'Sales Associate'),
@@ -82,8 +83,8 @@ export function profile(lang) {
       },
     ],
     skills: [
-      ['Frontend', 'React · TypeScript · JavaScript · HTML5 · CSS3 · Tailwind CSS · Vite'],
-      ['Backend', 'Python · Flask · FastAPI · Node.js · PHP · Laravel · REST'],
+      ['Frontend', 'React · TypeScript · JavaScript · HTML5 · CSS3 · Tailwind CSS · Vite · Inertia.js · ECharts'],
+      ['Backend', 'Python · Flask · FastAPI · Node.js · PHP · Laravel · C# · .NET · REST'],
       [t('Desarrollo móvil', 'Mobile development'), 'Flutter · Dart · Riverpod · SQLite · Offline-first'],
       [
         t('Datos y análisis', 'Data and analytics'),

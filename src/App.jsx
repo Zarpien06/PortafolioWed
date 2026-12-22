@@ -24,6 +24,7 @@ import {
   Menu,
   Moon,
   Plus,
+  CirclePlay,
   Search,
   Server,
   ShieldCheck,
@@ -41,6 +42,7 @@ import {
   siDocker,
   siGit,
 } from 'simple-icons'
+import Demo from './Demo.jsx'
 import Artwork from './Artwork.jsx'
 import {
   links,
@@ -283,7 +285,7 @@ function Projects({ list, t, lang, all = false }) {
         {(all ? list : list.slice(0, 3)).map((p) => (
           <article
             className="card"
-            data-live={p.demo ? 'yes' : undefined}
+            data-live={p.demo || p.simulation ? 'yes' : undefined}
             key={p.id}
             data-type={p.type}
             data-words={p.tools.join(' ') + ' ' + categories[p.type]}
@@ -305,6 +307,15 @@ function Projects({ list, t, lang, all = false }) {
                 </div>
               </div>
             </a>
+            {p.simulation && (
+              <div className="quick-links simulation">
+                <a href={pathFor(lang, 'demo')}>
+                  <CirclePlay size={18} />
+                  {t('Probar venta sin conexión', 'Try an offline sale')}
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            )}
             {all && (p.demo || p.repo) && (
               <div className="quick-links">
                 {p.demo && (
@@ -552,6 +563,14 @@ function CaseStudy({ t, lang, page, list }) {
               <span key={tag}>{tag}</span>
             ))}
           </div>
+          {p.simulation && (
+            <div className="case-actions">
+              <a className="button" href={pathFor(lang, 'demo')}>
+                <CirclePlay size={19} />
+                {t('Probar simulador', 'Try the simulator')}
+              </a>
+            </div>
+          )}
           {(p.demo || p.repo) && (
             <div className="case-actions">
               {p.demo && (
@@ -585,7 +604,13 @@ function CaseStudy({ t, lang, page, list }) {
         <p>{p.problem}</p>
         <h2>{t('Mi aporte', 'My contribution')}</h2>
         <p>{p.approach}</p>
-        <h2>{t('Resultado', 'Outcome')}</h2>
+        {p.design && (
+          <>
+            <h2>{t('Cómo se sincronizan las ventas', 'How sales sync')}</h2>
+            <p>{p.design}</p>
+          </>
+        )}
+        <h2>{p.simulation ? t('Resultados del piloto', 'Pilot results') : t('Resultado', 'Outcome')}</h2>
         <p>{p.result}</p>
         {p.work && (
           <p className="note">
@@ -595,6 +620,13 @@ function CaseStudy({ t, lang, page, list }) {
               'Internal project. The illustration is a mockup with sample data.',
             )}
           </p>
+        )}
+        {p.related && p.related !== next.id && (
+          <div className="related">
+            <a href={pathFor(lang, p.related)}>
+              {list.find((it) => it.id === p.related).title} <ArrowRight size={15} />
+            </a>
+          </div>
         )}
         <a className="text-link" href={pathFor(lang, next.id)}>
           {t('Siguiente proyecto', 'Next project')} · {next.title}
@@ -655,6 +687,8 @@ export default function App({ lang, page, list }) {
           </>
         ) : page === 'archive' ? (
           <Projects {...props} all />
+        ) : page === 'demo' ? (
+          <Demo {...props} />
         ) : page === 'policy' ? (
           <Policy {...props} />
         ) : page === '404' ? (

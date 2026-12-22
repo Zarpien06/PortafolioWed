@@ -7,9 +7,12 @@ import { getProjects } from '../src/projects.js'
 
 const read = (path) => readFileSync('dist' + path, 'utf8')
 const routes = new Map()
+const preview = process.env.CONTEXT && process.env.CONTEXT !== 'production'
+const origin = preview && process.env.DEPLOY_PRIME_URL ? new URL(process.env.DEPLOY_PRIME_URL).origin : site
+
 for (const lang of languages) {
   const projects = getProjects(lang)
-  for (const key of ['home', 'archive', 'policy', ...projects.map((p) => p.id)]) {
+  for (const key of ['home', 'archive', 'policy', 'demo', ...projects.map((p) => p.id)]) {
     const url = pathFor(lang, key)
     assert(!routes.has(url))
     routes.set(url, { lang, key, html: read(url + 'index.html') })
@@ -23,6 +26,9 @@ test('The sitemap lists all pages in both languages and only those pages', () =>
   )
   assert.ok(read('/robots.txt').includes(site + '/sitemap.xml'))
   assert.match(read('/404.html'), /noindex/)
+  assert.equal((read('/sitemap.xml').match(/<xhtml:link /g) || []).length, routes.size * 3)
+  assert.match(read('/robots.txt'), /User-agent: OAI-SearchBot\s+Allow: \//)
+  assert.match(read('/robots.txt'), /User-agent: \*\s+Allow: \//)
 })
 test('Pages have complete initial HTML, matching language alternates and working internal links', () => {
   const titles = new Set()
@@ -46,7 +52,16 @@ test('Pages have complete initial HTML, matching language alternates and working
     if (key !== 'home') assert.equal(data.breadcrumb.itemListElement.at(-1).item, site + url)
     assert.ok(html.includes('rel="apple-touch-icon"'))
     assert.ok(html.includes('href="/icon-96.png"'))
-    assert.ok(existsSync('dist/social-' + lang + '.jpg'))
+    const card = data.primaryImageOfPage.url
+    assert.equal(new URL(card).origin, origin)
+    assert.ok(html.includes('property="og:url" content="' + origin + url + '"'))
+    assert.ok(existsSync('dist' + new URL(card).pathname))
+    assert.ok(html.includes('property="og:image" content="' + card + '"'))
+    if (key === 'demo') {
+      assert.equal(data.mainEntity['@type'], 'WebApplication')
+      assert.equal(data.mainEntity.about.url, site + pathFor(lang, 'pos'))
+      assert.ok(html.includes('id="synced"'))
+    }
     for (const l of languages) {
       assert.ok(html.toLowerCase().includes('hreflang="' + l + '" href="' + site + pathFor(l, key) + '"'))
     }
@@ -72,6 +87,12 @@ test('Each public résumé fits on one page', async () => {
     const file = await PDFDocument.load(readFileSync('dist' + cv(l)))
     assert.equal(file.getPageCount(), 1)
     assert.ok(file.getTitle().startsWith('Oscar Cruz'))
+    const targets = file
+      .getPage(0)
+      .node.Annots()
+      .asArray()
+      .map((ref) => file.context.lookup(ref).toString())
+    assert.ok(targets.some((link) => link.includes(origin + pathFor(l, 'demo'))))
   }
 })
 

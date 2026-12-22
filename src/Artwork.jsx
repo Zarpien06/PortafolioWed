@@ -8,17 +8,18 @@ import {
   GraduationCap,
   LayoutDashboard,
   ScanBarcode,
-  Store,
+  Nfc,
   Volleyball,
 } from 'lucide-react'
 import map from './colombia.js'
+import { BookStack } from './Books.jsx'
 import { translator } from './content.js'
 
 const covers = {
   cartera: [ChartColumn, '#304474', '#a4ceff'],
   produccion: [BookCopy, '#493f62', '#dcc3ff'],
   inventario: [ScanBarcode, '#265052', '#abefdd'],
-  pos: [Store, '#563e49', '#f8c4bd'],
+  datafono: [Nfc, '#133b50', '#a2e8ef'],
   fpc: [Car, '#354265', '#b3cdff'],
   edumultipro: [GraduationCap, '#35375a', '#c8caff'],
   darkhold: [Volleyball, '#563743', '#f5b5c3'],
@@ -35,16 +36,7 @@ function Phone({ second, t }) {
     <>
       <rect x="-4" y="94" width="10" height="38" rx="3" fill="#28232e" />
       <rect x="246" y="116" width="10" height="58" rx="3" fill="#6d647e" />
-      <rect
-        x="-1"
-        y="-1"
-        width="254"
-        height="511"
-        rx="40"
-        fill="#161321"
-        stroke="#9b94a9"
-        strokeWidth="3"
-      />
+      <rect x="-1" y="-1" width="254" height="511" rx="40" fill="#161321" stroke="#9b94a9" strokeWidth="3" />
       <rect x="8" y="8" width="236" height="493" rx="32" fill={background} />
       <rect x="91" y="14" width="70" height="18" rx="10" fill="#080711" />
       <g fill={ink} fontSize="10" fontWeight="700">
@@ -123,16 +115,7 @@ function Phone({ second, t }) {
 function Dashboard({ t }) {
   return (
     <g transform="translate(48 45) rotate(-4 270 165)">
-      <rect
-        x="-8"
-        y="-8"
-        width="555"
-        height="356"
-        rx="16"
-        fill="#111925"
-        stroke="#73879b"
-        strokeWidth="2"
-      />
+      <rect x="-8" y="-8" width="555" height="356" rx="16" fill="#111925" stroke="#73879b" strokeWidth="2" />
       <rect width="539" height="340" rx="9" fill="#f5f7fc" />
       <path d="M9 0h100v340H0V9Q0 0 9 0" fill="#14233d" />
       <g fill="white" fontWeight="700">
@@ -210,6 +193,7 @@ export default function Artwork({ project, lang }) {
     traspasos: ['#6e50ba', '#cfb8ff'],
     'activos-ti': ['#35639c', '#a9d3ff'],
     leyya: ['#072e32', '#17766b'],
+    pos: ['#554063', '#e7b4a3'],
   }
   const [from, to] = colors[id] || [base, light]
   return (
@@ -225,6 +209,11 @@ export default function Artwork({ project, lang }) {
       </defs>
       <path fill={'url(#' + id + '-bg)'} d="M0 0h600v338H0Z" />
       <path fill={'url(#' + id + '-grid)'} d="M0 0h600v338H0Z" />
+      {id === 'pos' && (
+        <svg x="0" y="0" width="600" height="338">
+          <BookStack />
+        </svg>
+      )}
       {id === 'traspasos' && (
         <>
           <g transform="translate(264 68) rotate(11 120 210) scale(.94)">

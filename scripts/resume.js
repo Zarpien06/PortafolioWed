@@ -1,7 +1,7 @@
 import { PDFDocument, StandardFonts, rgb, PDFName, PDFString } from 'pdf-lib'
-import { links, site, profile, translator, home } from '../src/content.js'
+import { links, site, profile, translator, home, pathFor } from '../src/content.js'
 
-export async function resume(lang, list) {
+export async function resume(lang, list, origin = site) {
   const doc = await PDFDocument.create()
   const t = translator(lang)
   const data = profile(lang)
@@ -54,8 +54,8 @@ export async function resume(lang, list) {
     })
     y -= 19
   }
-  const subheading = (text, date) => {
-    draw(text, 45, 11.2, bold, ink)
+  const subheading = (text, date, url) => {
+    draw(text, 45, 11.2, bold, url ? accent : ink, url)
     if (date) draw(date, 550 - regular.widthOfTextAtSize(date, 9.6), 9.6)
     y -= 15
   }
@@ -67,7 +67,14 @@ export async function resume(lang, list) {
   draw(links.email, 142, 10, regular, accent, 'mailto:' + links.email)
   draw('LinkedIn', 320, 10, bold, accent, links.linkedin)
   draw('GitHub', 382, 10, bold, accent, links.github)
-  draw('oscarcruzdev.netlify.app', 440, 9.6, regular, accent, site + home(lang))
+  draw(
+    origin === site ? 'oscarcruzdev.netlify.app' : t('Ver portafolio', 'View portfolio'),
+    440,
+    9.6,
+    regular,
+    accent,
+    origin + home(lang),
+  )
   y -= 24
   para(data.intro)
   heading(t('Experiencia profesional', 'Work experience'))
@@ -78,8 +85,8 @@ export async function resume(lang, list) {
   }
   heading(t('Proyectos destacados', 'Selected projects'))
   for (const p of list.slice(0, 3)) {
-    subheading(p.title, p.tools.slice(0, 3).join(' · '))
-    para(p.summary)
+    subheading(p.title, p.tools.slice(0, 3).join(' · '), origin + pathFor(lang, p.simulation ? 'demo' : p.id))
+    para(p.resume || p.summary)
     y -= 8
   }
   heading(t('Habilidades técnicas', 'Technical skills'))

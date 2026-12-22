@@ -20,6 +20,9 @@ import { resume } from './resume.js'
 
 const dev = process.argv.includes('--dev')
 const indexable = !process.env.CONTEXT || process.env.CONTEXT === 'production'
+// Keep canonical links on the public domain. Preview images and PDF links must work before launch.
+const previewURL = process.env.DEPLOY_PRIME_URL
+const assetOrigin = !indexable && previewURL ? new URL(previewURL).origin : site
 const routes = []
 
 function meta(lang, key, list) {
@@ -31,6 +34,7 @@ function meta(lang, key, list) {
   const titles = {
     home: 'Oscar Cruz | ' + data.role + t(' en Bogotá, Colombia', ' in Bogotá, Colombia'),
     archive: t('Proyectos de software', 'Software projects') + ' | Oscar Cruz',
+    demo: t('Demo de punto de venta sin conexión | Oscar Cruz', 'Offline point of sale demo | Oscar Cruz'),
     policy: t('Privacidad y uso', 'Privacy and use') + ' | Oscar Cruz',
     404: t('Página no encontrada', 'Page not found') + ' | Oscar Cruz',
   }
@@ -43,13 +47,26 @@ function meta(lang, key, list) {
       'Proyectos de Oscar Cruz en desarrollo web, aplicaciones móviles y automatización de datos. Explora el problema y la solución de cada proyecto.',
       'Explore Oscar Cruz’s web, mobile and data automation projects, including the problem and the solution behind each project.',
     ),
+    demo: t(
+      'Prueba un punto de venta sin conexión. Aplica un 3×2 a libros, guarda una venta y vuelve a enviarla sin duplicados. Simulador interactivo de Oscar Cruz.',
+      'Try an offline point of sale. Apply a 3-for-2 book deal, record sales and resend receipts without duplicates in this interactive demo by Oscar Cruz.',
+    ),
     policy: t(
       'Privacidad, preferencias locales, uso de contenido y contacto del portafolio de Oscar Cruz.',
       'Privacy, local preferences, use of content and contact for the Oscar Cruz portfolio.',
     ),
     404: t('Esta página no existe.', 'This page does not exist.'),
   }
-  const title = titles[key] || project.title + t(' · Proyecto', ' · Project') + ' | Oscar Cruz'
+  const title =
+    titles[key] || (project.seoTitle || project.title + t(' · Proyecto', ' · Project')) + ' | Oscar Cruz'
+  const interactive = key === 'demo' || project?.simulation
+  const cardImage = assetOrigin + (interactive ? '/demo-' : '/social-') + lang + '.jpg'
+  const imageAlt = interactive
+    ? t(
+        'Simulador de venta de libros sin conexión de Oscar Cruz',
+        'Offline book sale simulator by Oscar Cruz',
+      )
+    : 'Oscar Cruz · ' + data.role
   const desc = descriptions[key] || project.summary
   const website = {
     '@type': 'WebSite',
@@ -61,7 +78,8 @@ function meta(lang, key, list) {
   }
   const crumbs = [
     [t('Inicio', 'Home'), home(lang)],
-    ...(project ? [[t('Proyectos', 'Projects'), archive(lang)]] : []),
+    ...(project || key === 'demo' ? [[t('Proyectos', 'Projects'), archive(lang)]] : []),
+    ...(key === 'demo' ? [[list.find((p) => p.id === 'pos').title, pathFor(lang, 'pos')]] : []),
     [project?.title || title.split(' | ')[0], pathFor(lang, key)],
   ]
   const person = {
@@ -85,6 +103,9 @@ function meta(lang, key, list) {
       'TypeScript',
       'Node.js',
       'PHP',
+      'Laravel',
+      'C#',
+      'Docker',
       'SQL',
       'Linux',
     ],
@@ -97,6 +118,26 @@ function meta(lang, key, list) {
     description: desc,
     inLanguage: lang,
     isPartOf: website,
+    primaryImageOfPage: { '@type': 'ImageObject', url: cardImage, width: 1200, height: 630 },
+    ...(key === 'demo' && {
+      mainEntity: {
+        '@type': 'WebApplication',
+        name: title.split(' | ')[0],
+        url,
+        description: desc,
+        inLanguage: lang,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'JavaScript',
+        isAccessibleForFree: true,
+        creator: person,
+        about: {
+          '@type': 'CreativeWork',
+          name: list.find((p) => p.id === 'pos').title,
+          url: site + pathFor(lang, 'pos'),
+        },
+      },
+    }),
     ...(key !== 'home' && {
       breadcrumb: {
         '@type': 'BreadcrumbList',
@@ -128,6 +169,9 @@ function meta(lang, key, list) {
         creator: person,
         keywords: project.tools,
         url,
+        ...(project.simulation && {
+          subjectOf: { '@type': 'WebPage', url: site + pathFor(lang, 'demo'), name: titles.demo },
+        }),
         ...(project.repo && { sameAs: links.github + '/' + project.repo }),
         ...(project.demo && {
           subjectOf: { '@type': 'WebPage', name: project.siteLabel || project.title, url: project.demo },
@@ -157,18 +201,18 @@ function meta(lang, key, list) {
       <meta property="og:description" content={desc} />
       <meta property="og:type" content={key === 'home' ? 'profile' : 'website'} />
       <meta property="og:site_name" content="Oscar Cruz" />
-      <meta property="og:url" content={url} />
+      <meta property="og:url" content={assetOrigin + pathFor(lang, key)} />
       <meta property="og:locale" content={locale(lang)} />
       <meta property="og:locale:alternate" content={locale(alt)} />
-      <meta property="og:image" content={site + '/social-' + lang + '.jpg'} />
+      <meta property="og:image" content={cardImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={'Oscar Cruz · ' + data.role} />
+      <meta property="og:image:alt" content={imageAlt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
-      <meta name="twitter:image:alt" content={'Oscar Cruz · ' + data.role} />
+      <meta name="twitter:image:alt" content={imageAlt} />
       <meta name="twitter:description" content={desc} />
-      <meta name="twitter:image" content={site + '/social-' + lang + '.jpg'} />
+      <meta name="twitter:image" content={cardImage} />
       {key !== '404' && (
         <script
           type="application/ld+json"
@@ -192,12 +236,12 @@ if (!template.includes('<!--content-->') || !template.includes('<!--head-->'))
   throw Error('Missing HTML slot')
 for (const lang of languages) {
   const list = getProjects(lang)
-  const keys = ['home', 'archive', 'policy', ...list.map((p) => p.id)]
+  const keys = ['home', 'archive', 'policy', 'demo', ...list.map((p) => p.id)]
   if (lang === 'es') keys.push('404')
   for (const key of keys) {
     const route = pathFor(lang, key)
     if (key !== '404') {
-      routes.push(site + route)
+      routes.push({ url: site + route, key })
       await mkdir('dist' + route, { recursive: true })
     }
     const body = renderToStaticMarkup(<App page={key} lang={lang} list={list} />)
@@ -208,12 +252,27 @@ for (const lang of languages) {
       .replace('<!--content-->', () => body.slice(preload.length))
     await writeFile('dist' + route + (key === '404' ? '' : 'index.html'), html)
   }
-  await writeFile('dist' + cv(lang), await resume(lang, list))
+  await writeFile('dist' + cv(lang), await resume(lang, list, assetOrigin))
 }
 await writeFile(
   'dist/sitemap.xml',
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    routes.map((url) => '  <url><loc>' + url + '</loc></url>').join('\n') +
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    routes
+      .map(({ url, key }) => {
+        const alternates = [...languages, 'x-default']
+          .map(
+            (l) =>
+              '<xhtml:link rel="alternate" hreflang="' +
+              l +
+              '" href="' +
+              site +
+              pathFor(l === 'x-default' ? 'es' : l, key) +
+              '"/>',
+          )
+          .join('')
+        return '  <url><loc>' + url + '</loc>' + alternates + '</url>'
+      })
+      .join('\n') +
     '\n</urlset>\n',
 )
 console.log(routes.length + ' static pages + 404 + 2 PDFs')
