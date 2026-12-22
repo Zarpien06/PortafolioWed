@@ -18,6 +18,7 @@ import {
 import { getProjects } from '../src/projects.js'
 import { notes } from '../src/notes.js'
 import { resume } from './resume.js'
+import { prepareTemplates } from './delivery.js'
 
 const dev = process.argv.includes('--dev')
 const indexable = !process.env.CONTEXT || process.env.CONTEXT === 'production'
@@ -255,9 +256,7 @@ for (const [name, dir] of [
 ]) {
   await copyFile('node_modules/' + dir + '/' + name + '/LICENSE', 'dist/assets/' + name + '-LICENSE.txt')
 }
-const template = await readFile('dist/index.html', 'utf8')
-if (!template.includes('<!--content-->') || !template.includes('<!--head-->'))
-  throw Error('Missing HTML slot')
+const templates = await prepareTemplates(await readFile('dist/index.html', 'utf8'))
 for (const lang of languages) {
   const list = getProjects(lang)
   const keys = [
@@ -278,7 +277,7 @@ for (const lang of languages) {
     }
     const body = renderToStaticMarkup(<App page={key} lang={lang} list={list} />)
     const preload = body.match(/^<link [^>]*>/)?.[0] ?? ''
-    const html = template
+    const html = (key === 'home' ? templates.home : templates.page)
       .replace('lang="es"', 'lang="' + lang + '"' + previewAttribute)
       .replace('<!--head-->', () => preload + meta(lang, key, list))
       .replace('<!--content-->', () => body.slice(preload.length))

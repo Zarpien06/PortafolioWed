@@ -221,7 +221,7 @@ function Hero({ lang, t, data }) {
           </div>
           <img
             src="/oscar.webp"
-            srcSet="/oscar-720.webp 720w, /oscar.webp 1536w"
+            srcSet="/oscar-624.webp 624w, /oscar-720.webp 720w, /oscar.webp 1536w"
             sizes="(max-width:740px) 90vw, (max-width:1360px) 46vw, 614px"
             width="1536"
             height="1024"

@@ -78,7 +78,15 @@ export function JourneyLink({ t, lang }) {
   return (
     <a className="journey-link" href={pathFor(lang, 'evolution')}>
       <span className="mini-compare" aria-hidden="true">
-        <img src="/journey-thumb.webp" loading="lazy" width="544" height="286" alt="" />
+        <img
+          src="/journey-thumb.webp"
+          srcSet="/journey-thumb-224.webp 224w, /journey-thumb-320.webp 320w, /journey-thumb.webp 544w"
+          sizes="auto, (max-width: 860px) min(30vw, 158px), (max-width: 1100px) 26vw, 302px"
+          loading="lazy"
+          width="544"
+          height="286"
+          alt=""
+        />
         <ChevronsLeftRight size={22} />
       </span>
       <span className="journey-cta">

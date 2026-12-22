@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { PDFDocument } from 'pdf-lib'
@@ -156,5 +157,33 @@ test('Comparison media and the optional reading guide reference public pages', (
     const target = new URL(ref)
     assert.equal(target.origin, site)
     assert(routes.has(target.pathname))
+  }
+})
+
+test('Netlify permits only the compiled inline resources and keeps preview exceptions out of production', () => {
+  const headers = read('/_headers')
+  const policy = headers.match(/Content-Security-Policy: (.+)/)[1]
+  const review = process.env.CONTEXT === 'deploy-preview'
+  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/)
+  assert.equal(policy.includes('https://app.netlify.com'), review)
+  assert.equal(policy.match(/'sha256-/g).length, review ? 3 : 2)
+  assert.match(headers, /^\/\*\n {2}Content-Security-Policy:/)
+  assert.doesNotMatch(headers.split('/assets/*')[0], /noindex/)
+  for (const lang of languages) assert.ok(headers.includes(cv(lang) + '\n  X-Robots-Tag: noindex'))
+  const hash = (code) => "'sha256-" + createHash('sha256').update(code).digest('base64') + "'"
+  for (const { html, key } of routes.values()) {
+    assert.doesNotMatch(html, /src="\/theme.js"/)
+    assert.ok(policy.includes(hash(html.match(/<script>([\s\S]+?)<\/script>/)[1])))
+    const font = html.match(/as="font"[^>]+href="([^"]+)"/)[1]
+    assert.ok(existsSync('dist' + font))
+    if (key === 'home') {
+      assert.doesNotMatch(html, /rel="stylesheet"/)
+      assert.ok(policy.includes(hash(html.match(/<style>([\s\S]+?)<\/style>/)[1])))
+      for (const width of [224, 320, 544]) {
+        const src = '/journey-thumb' + (width === 544 ? '' : '-' + width) + '.webp'
+        assert.ok(html.includes(src + ' ' + width + 'w'))
+        assert.ok(existsSync('dist' + src))
+      }
+    } else assert.match(html, /rel="stylesheet"/)
   }
 })

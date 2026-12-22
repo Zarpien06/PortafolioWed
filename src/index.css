@@ -10,8 +10,7 @@
   font-weight: 500;
   font-display: swap;
 }
-/* Netlify injects a fixed feedback frame in PR previews. Our self-only CSP
-   blocks its contents, leaving an empty rectangle over the footer. */
+/* Keep the Netlify feedback panel clear of the footer in review builds. */
 html[data-deploy-preview] iframe[title='Netlify Drawer'][src^='https://app.netlify.com/'] {
   width: 0 !important;
   height: 0 !important;

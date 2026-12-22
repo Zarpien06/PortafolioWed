@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { chromium, firefox, webkit } from '@playwright/test'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from 'vite'
@@ -10,9 +11,10 @@ const engine = { chromium, firefox, webkit }[process.env.BROWSER || 'chromium']
 const browser = await engine.launch(engine === chromium ? { executablePath: process.env.CHROMIUM_PATH } : {})
 console.log(engine.name(), browser.version())
 const port = { chromium: 4187, firefox: 4191, webkit: 4192 }[engine.name()]
+const csp = readFileSync('dist/_headers', 'utf8').match(/Content-Security-Policy: (.+)/)[1]
 const server = await preview({
   appType: 'mpa',
-  preview: { host: '127.0.0.1', port, strictPort: true },
+  preview: { host: '127.0.0.1', port, strictPort: true, headers: { 'Content-Security-Policy': csp } },
 })
 const context = await browser.newContext({
   baseURL: 'http://127.0.0.1:' + port,
@@ -21,6 +23,9 @@ const context = await browser.newContext({
 })
 const page = await context.newPage()
 const errors = []
+page.on('console', (message) => {
+  if (message.type() === 'error') errors.push(message.text())
+})
 page.on('pageerror', (e) => errors.push(e.message))
 page.on('response', (r) => {
   if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())

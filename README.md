@@ -60,13 +60,16 @@ El ejemplo funciona en memoria, con títulos y precios ficticios. El interruptor
 | `src/main.js` y `public/theme.js` | Navegación, preferencias locales, búsqueda y portapapeles |
 | `scripts/site.jsx` | HTML, metadatos, datos estructurados, alternativos de idioma y sitemap |
 | `scripts/resume.js` | Composición de los PDF y enlaces de contacto |
-| `netlify.toml` | Entorno de compilación, redirecciones y cabeceras |
+| `netlify.toml` | Entorno de compilación y redirecciones |
+| `scripts/delivery.js` | Precarga de la tipografía, CSS de portada y cabeceras de Netlify |
 
 Para agregar un proyecto, usa un identificador estable, escribe ambas versiones del caso y define una portada en `Artwork.jsx`. Incluye un repositorio solo si es público. Revisa los títulos, los enlaces y las dos hojas de vida antes de publicar.
 
 ## Publicación y búsquedas
 
 Netlify ejecuta `npm run build` y publica `dist/`. React genera el HTML en la compilación y Vite prepara los recursos. Las páginas se leen sin ejecutar JavaScript. Cada proyecto cuenta con su propia URL y enlaces a la versión equivalente en el otro idioma. Las vistas previas de Netlify llevan `noindex`. La dirección de las imágenes para redes y los enlaces del PDF se adapta a `DEPLOY_PRIME_URL` durante la revisión. Las URL canónicas y el sitemap apuntan al sitio de producción.
+
+Las portadas incluyen el CSS compilado y todas las páginas aplican el tema guardado antes del primer renderizado. El generador calcula las huellas SHA-256 de esos bloques y escribe la política de seguridad en `dist/_headers`. Los permisos para el panel de Netlify se limitan al contexto `deploy-preview`. Si cambian sus estilos, comprueba su origen y contenido antes de actualizar la huella. Las pruebas de navegador aplican la política generada en la última compilación.
 
 El dominio de producción se define en `src/content.js` y se referencia en `public/robots.txt` y en el CV. Se conservan los métodos de verificación de Google. Tras publicar, revisa las URL principales y el mapa [sitemap.xml](https://oscarcruzdev.netlify.app/sitemap.xml) en las consolas de búsqueda. La verificación del dominio es independiente de la analítica de visitantes.
 
