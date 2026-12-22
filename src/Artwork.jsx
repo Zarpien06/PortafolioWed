@@ -1,5 +1,6 @@
 import React from 'react'
 import {
+  Bird,
   BookCopy,
   ChartColumn,
   Car,
@@ -22,6 +23,7 @@ const covers = {
   edumultipro: [GraduationCap, '#35375a', '#c8caff'],
   darkhold: [Volleyball, '#563743', '#f5b5c3'],
   nexus: [LayoutDashboard, '#383566', '#c9bbff'],
+  ennycapez: [Bird, '#24473d', '#b4ead1'],
   acuario: [Fish, '#1d455a', '#a4e6ff'],
 }
 

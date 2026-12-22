@@ -72,6 +72,7 @@ export function getProjects(lang) {
         'The radar provides a starting point for identifying opportunities and checking the official source for details.',
       ),
       demo: 'https://leyya-colombia.netlify.app/',
+      siteLabel: t('Ver LeyYa Colombia', 'Visit LeyYa Colombia'),
     },
     {
       id: 'cartera',
@@ -169,7 +170,6 @@ export function getProjects(lang) {
       id: 'fpc',
       type: 'web',
       title: 'Full Paint Cars',
-      repo: 'ADSO-FPC',
       tools: ['React', 'Python', 'FastAPI', 'SQL'],
       summary: t(
         'Proyecto académico de gestión de servicios para un taller automotriz.',
@@ -193,10 +193,12 @@ export function getProjects(lang) {
       type: 'web',
       title: 'EduMultiPro',
       repo: 'EduMultiproWed',
-      tools: ['React', 'Vite', 'Tailwind CSS', 'Render'],
+      demo: 'https://edumultipro.netlify.app/',
+      webgl: true,
+      tools: ['React', 'Vite', 'Three.js', 'Tailwind CSS', 'Render'],
       summary: t(
-        'Plataforma educativa creada en equipo para organizar contenidos y cursos.',
-        'A collaborative learning platform for organizing course material.',
+        'Plataforma de gestión académica para colegios con recursos limitados, desarrollada en equipo.',
+        'An academic management platform built as a team for schools with limited resources.',
       ),
       problem: t(
         'El equipo necesitaba coordinar el desarrollo de las pantallas de cursos con un backend independiente.',
@@ -216,7 +218,8 @@ export function getProjects(lang) {
       type: 'web',
       title: 'DarkHold Volley Club',
       repo: 'clubVoleibol',
-      tools: ['React', 'Tailwind CSS', 'Framer Motion'],
+      demo: 'https://darkholdvolleyclub.netlify.app/',
+      tools: ['HTML5', 'CSS3', 'JavaScript'],
       summary: t(
         'Sitio para presentar un club de voleibol desde el celular o el computador.',
         'A responsive website introducing a volleyball club.',
@@ -226,8 +229,8 @@ export function getProjects(lang) {
         'The club needed an introduction that was easy to share and read from the stands or the court.',
       ),
       approach: t(
-        'Organicé la información en secciones cortas con navegación adaptable y transiciones visuales en React.',
-        'I organized the content into short sections with responsive navigation and transitions in React.',
+        'Organicé los planes, la presentación del equipo y la ubicación del club en secciones cortas. Usé JavaScript para mostrar el detalle de cada plan sin abandonar la página.',
+        'I organized plans, the team introduction and the club location into short sections. I used JavaScript to show plan details without leaving the page.',
       ),
       result: t(
         'El sitio reúne la identidad deportiva del club y sus canales de contacto en una sola página.',
@@ -239,6 +242,7 @@ export function getProjects(lang) {
       type: 'web',
       title: 'Nexus OS',
       repo: 'Nexus-os',
+      demo: 'https://nexusfolds.netlify.app/',
       tools: ['React', 'Tailwind CSS', 'Vite'],
       summary: t(
         'Experimento de diseño de paneles interactivos para visualizar métricas.',
@@ -258,26 +262,52 @@ export function getProjects(lang) {
       ),
     },
     {
+      id: 'ennycapez',
+      type: 'web',
+      title: 'Ennycapez',
+      repo: 'Ennycapez',
+      demo: 'https://ennycapez.netlify.app/',
+      tools: ['React', 'Tailwind CSS', 'Vite'],
+      summary: t(
+        'Catálogo de peces, aves y accesorios para una tienda de mascotas.',
+        'A pet shop catalog for fish, birds and supplies.',
+      ),
+      problem: t(
+        'Quien visita una tienda de mascotas por primera vez suele tener preguntas sobre productos, alimentación y cuidado antes de comprar.',
+        'First-time pet shop visitors often have questions about products, food and care before making a purchase.',
+      ),
+      approach: t(
+        'Aproveché mi experiencia en ventas para organizar la página en categorías de productos, servicios y una galería. Implementé la navegación con componentes de React.',
+        'I drew on my sales experience to organize the page into product categories, services and a gallery. I built the navigation with React components.',
+      ),
+      result: t(
+        'La demo permite recorrer el catálogo y consultar los servicios desde una misma página.',
+        'Visitors can browse the catalog and explore services on a single page.',
+      ),
+    },
+    {
       id: 'acuario',
       type: 'web',
       title: t('Acuario dimensional', 'Dimensional Aquarium'),
       repo: 'ACUARIO-DIMENSIONAL-INTERACTIVO',
-      tools: ['HTML5', 'CSS3', 'JavaScript'],
+      demo: 'https://acuariodimensional.netlify.app/',
+      webgl: true,
+      tools: ['Three.js', 'JavaScript', 'WebGL', 'CSS3'],
       summary: t(
         'Escena acuática interactiva para explorar movimiento y profundidad en el navegador.',
         'An interactive underwater scene exploring motion and depth in the browser.',
       ),
       problem: t(
-        'Quería crear una sensación de profundidad con las herramientas nativas del navegador.',
-        'I wanted to convey depth using native browser tools.',
+        'Quería que los peces y el agua respondieran al movimiento del puntero en una escena tridimensional.',
+        'I wanted fish and water to respond to pointer movement in a three-dimensional scene.',
       ),
       approach: t(
-        'Separé la escena en capas visuales y usé CSS y JavaScript para coordinar los movimientos y la interacción.',
-        'I separated the scene into visual layers and used CSS and JavaScript to coordinate movement and interaction.',
+        'Construí la escena con Three.js y una cámara en perspectiva. Combiné el movimiento de los peces con ondas y burbujas animadas en CSS.',
+        'I built the scene with Three.js and a perspective camera, combining fish movement with CSS ripples and bubbles.',
       ),
       result: t(
-        'El acuario me permitió practicar animación web y composición sin depender de un framework.',
-        'The aquarium gave me hands-on experience with web animation and composition without a framework.',
+        'El acuario me permitió practicar animación web y composición en 3D con WebGL.',
+        'The aquarium gave me hands-on experience with web animation and composition with WebGL.',
       ),
     },
   ]

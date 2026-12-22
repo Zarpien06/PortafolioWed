@@ -101,7 +101,7 @@ if (search) {
       .trim()
   const items = [...document.querySelectorAll('.card')].map((card) => ({
     card,
-    text: clean(card.textContent + ' ' + card.dataset.words),
+    text: clean(card.querySelector('.caption').textContent + ' ' + card.dataset.words),
   }))
   const filters = [...document.querySelectorAll('[data-filter]')]
   const count = document.querySelector('.count')
@@ -113,7 +113,10 @@ if (search) {
     let visible = 0
     for (const { card, text } of items) {
       card.hidden =
-        !(filter === 'all' || filter === card.dataset.type) || !words.every((word) => text.includes(word))
+        !(
+          filter === 'all' ||
+          (filter === 'demo' ? card.dataset.live === 'yes' : filter === card.dataset.type)
+        ) || !words.every((word) => text.includes(word))
       if (!card.hidden) visible++
     }
     for (const b of filters) b.setAttribute('aria-pressed', String(filter === b.dataset.filter))

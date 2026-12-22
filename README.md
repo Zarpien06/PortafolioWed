@@ -4,7 +4,7 @@
 
 ![Oscar Cruz, desarrollador full stack en Bogotá](public/social-es.jpg)
 
-Portafolio personal bilingüe con experiencia, proyectos, formación y una hoja de vida de una página por idioma. Las fichas de trabajo interno utilizan ilustraciones con datos de ejemplo.
+Portafolio personal bilingüe con experiencia, proyectos, formación y una hoja de vida de una página por idioma. El filtro **En línea** muestra las demos y los sitios públicos. Las fichas de trabajo interno utilizan ilustraciones con datos de ejemplo.
 
 ## Desarrollo
 
@@ -54,6 +54,6 @@ El dominio de producción se define en `src/content.js` y se referencia en `publ
 
 ## Recursos y privacidad
 
-El sitio utiliza fuentes locales DM Sans e IBM Plex Mono mediante Fontsource, iconos de Lucide y Simple Icons, y el contorno de Colombia de Natural Earth mediante world-atlas. Las licencias de las fuentes se copian en `dist/assets/`. El avatar 3D interpreta el diseño del avatar original del repositorio.
+El sitio utiliza fuentes locales DM Sans e IBM Plex Mono mediante Fontsource, iconos de Lucide y Simple Icons, y el contorno de Colombia de Natural Earth mediante world-atlas. Las licencias de las fuentes se copian en `dist/assets/`. El avatar 3D y el favicon interpretan el diseño del avatar original del repositorio. Se incluyen versiones SVG, PNG e ICO y un manifiesto de iconos para móviles.
 
 El tema elegido se guarda en el navegador. El sitio enlaza directamente al correo y a los perfiles profesionales. No envía formularios a un servidor ni incorpora etiquetas de seguimiento. Si cambia el tratamiento de datos, revisa los avisos en ambos idiomas.

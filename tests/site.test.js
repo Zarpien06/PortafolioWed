@@ -35,6 +35,17 @@ test('Pages have complete initial HTML, matching language alternates and working
     titles.add(title)
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
     assert.equal(data.url, site + url)
+    assert.ok(
+      html.includes(
+        process.env.CONTEXT && process.env.CONTEXT !== 'production'
+          ? 'noindex, follow'
+          : 'index, follow, max-image-preview:large',
+      ),
+    )
+    assert.equal(data.isPartOf['@type'], 'WebSite')
+    if (key !== 'home') assert.equal(data.breadcrumb.itemListElement.at(-1).item, site + url)
+    assert.ok(html.includes('rel="apple-touch-icon"'))
+    assert.ok(html.includes('href="/icon-96.png"'))
     assert.ok(existsSync('dist/social-' + lang + '.jpg'))
     for (const l of languages) {
       assert.ok(html.toLowerCase().includes('hreflang="' + l + '" href="' + site + pathFor(l, key) + '"'))
@@ -62,4 +73,31 @@ test('Each public résumé fits on one page', async () => {
     assert.equal(file.getPageCount(), 1)
     assert.ok(file.getTitle().startsWith('Oscar Cruz'))
   }
+})
+
+test('Published demos match the catalog, private projects stay unlinked', () => {
+  for (const lang of languages) {
+    const catalog = routes.get(pathFor(lang, 'archive')).html
+    for (const p of getProjects(lang)) {
+      const detail = routes.get(pathFor(lang, p.id)).html
+      if (p.work) assert(!p.demo && !p.repo)
+      if (p.demo) {
+        assert.ok(p.demo.startsWith('https://'))
+        for (const html of [catalog, detail]) assert.ok(html.includes('href="' + p.demo + '"'))
+      }
+      if (p.webgl) assert.ok(detail.includes('WebGL'))
+    }
+  }
+})
+test('Icons have the required dimensions for the manifest and bookmarks', () => {
+  const manifest = JSON.parse(read('/site.webmanifest'))
+  for (const { src, sizes } of [
+    ...manifest.icons,
+    { src: '/icon-180.png', sizes: '180x180' },
+    { src: '/icon-96.png', sizes: '96x96' },
+  ]) {
+    const bytes = readFileSync('dist' + src)
+    assert.equal(bytes.readUInt32BE(16) + 'x' + bytes.readUInt32BE(20), sizes)
+  }
+  assert.equal(readFileSync('dist/favicon.ico').readUInt16LE(4), 3)
 })

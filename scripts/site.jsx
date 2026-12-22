@@ -6,6 +6,7 @@ import App from '../src/App.jsx'
 import {
   site,
   home,
+  archive,
   pathFor,
   profile,
   translator,
@@ -50,6 +51,19 @@ function meta(lang, key, list) {
   }
   const title = titles[key] || project.title + t(' · Proyecto', ' · Project') + ' | Oscar Cruz'
   const desc = descriptions[key] || project.summary
+  const website = {
+    '@type': 'WebSite',
+    '@id': site + '/#website',
+    url: site + '/',
+    name: 'Oscar Cruz',
+    alternateName: 'Oscar Cruz Dev',
+    inLanguage: languages,
+  }
+  const crumbs = [
+    [t('Inicio', 'Home'), home(lang)],
+    ...(project ? [[t('Proyectos', 'Projects'), archive(lang)]] : []),
+    [project?.title || title.split(' | ')[0], pathFor(lang, key)],
+  ]
   const person = {
     '@type': 'Person',
     '@id': site + '/#oscar-cruz',
@@ -57,6 +71,9 @@ function meta(lang, key, list) {
     alternateName: 'Zarpien06',
     url: site + home(lang),
     jobTitle: data.role,
+    description: data.intro,
+    image: site + '/oscar.webp',
+    homeLocation: { '@type': 'City', name: 'Bogotá, Colombia' },
     sameAs: [links.github, links.linkedin, links.credly],
     worksFor: { '@type': 'Organization', name: 'Grupo Planeta' },
     alumniOf: { '@type': 'EducationalOrganization', name: 'Servicio Nacional de Aprendizaje (SENA)' },
@@ -79,6 +96,18 @@ function meta(lang, key, list) {
     url,
     description: desc,
     inLanguage: lang,
+    isPartOf: website,
+    ...(key !== 'home' && {
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map(([name, route], i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name,
+          item: site + route,
+        })),
+      },
+    }),
     ...(key === 'home' && { mainEntity: person }),
     ...(key === 'archive' && {
       mainEntity: {
@@ -100,6 +129,9 @@ function meta(lang, key, list) {
         keywords: project.tools,
         url,
         ...(project.repo && { sameAs: links.github + '/' + project.repo }),
+        ...(project.demo && {
+          subjectOf: { '@type': 'WebPage', name: project.siteLabel || project.title, url: project.demo },
+        }),
       },
     }),
   }
@@ -134,6 +166,7 @@ function meta(lang, key, list) {
       <meta property="og:image:alt" content={'Oscar Cruz · ' + data.role} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
+      <meta name="twitter:image:alt" content={'Oscar Cruz · ' + data.role} />
       <meta name="twitter:description" content={desc} />
       <meta name="twitter:image" content={site + '/social-' + lang + '.jpg'} />
       {key !== '404' && (

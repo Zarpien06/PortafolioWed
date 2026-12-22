@@ -223,6 +223,7 @@ function Hero({ lang, t, data }) {
 function Projects({ list, t, lang, all = false }) {
   const categories = {
     all: t('Todos', 'All'),
+    demo: t('En línea', 'Live sites'),
     web: 'Web',
     mobile: t('Móvil', 'Mobile'),
     data: t('Datos', 'Data'),
@@ -280,29 +281,54 @@ function Projects({ list, t, lang, all = false }) {
       )}
       <div className="cards">
         {(all ? list : list.slice(0, 3)).map((p) => (
-          <a
+          <article
             className="card"
-            href={pathFor(lang, p.id)}
+            data-live={p.demo ? 'yes' : undefined}
             key={p.id}
             data-type={p.type}
             data-words={p.tools.join(' ') + ' ' + categories[p.type]}
           >
-            <div className="cover">
-              <Artwork lang={lang} project={p} />
-            </div>
-            <div className="caption">
-              <div className="card-title">
-                {all ? <h2>{p.title}</h2> : <h3>{p.title}</h3>}
-                <ArrowUpRight size={21} />
+            <a className="case-link" href={pathFor(lang, p.id)}>
+              <div className="cover">
+                <Artwork lang={lang} project={p} />
               </div>
-              <p>{p.summary}</p>
-              <div className="tags">
-                {p.tools.slice(0, 3).map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
+              <div className="caption">
+                <div className="card-title">
+                  {all ? <h2>{p.title}</h2> : <h3>{p.title}</h3>}
+                  <ArrowUpRight size={21} />
+                </div>
+                <p>{p.summary}</p>
+                <div className="tags">
+                  {p.tools.slice(0, 3).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
-            </div>
-          </a>
+            </a>
+            {all && (p.demo || p.repo) && (
+              <div className="quick-links">
+                {p.demo && (
+                  <External
+                    href={p.demo}
+                    aria-label={
+                      (p.siteLabel || t('Ver demo', 'Live demo') + (p.webgl ? ' · WebGL' : '')) +
+                      ' ' +
+                      p.title
+                    }
+                  >
+                    {p.siteLabel || t('Ver demo', 'Live demo') + (p.webgl ? ' · WebGL' : '')}
+                    <ArrowUpRight size={15} />
+                  </External>
+                )}
+                {p.repo && (
+                  <External href={links.github + '/' + p.repo} aria-label={'GitHub · ' + p.title}>
+                    <Github size={16} />
+                    GitHub
+                  </External>
+                )}
+              </div>
+            )}
+          </article>
         ))}
       </div>
     </section>
@@ -526,18 +552,28 @@ function CaseStudy({ t, lang, page, list }) {
               <span key={tag}>{tag}</span>
             ))}
           </div>
-          {p.repo && (
-            <External className="button secondary" href={links.github + '/' + p.repo}>
-              <Github size={18} />
-              {t('Repositorio público', 'Public repository')}
-              <ArrowUpRight size={16} />
-            </External>
+          {(p.demo || p.repo) && (
+            <div className="case-actions">
+              {p.demo && (
+                <External className="button" href={p.demo}>
+                  {p.siteLabel || t('Ver demo', 'Live demo')} <ArrowUpRight size={16} />
+                </External>
+              )}
+              {p.repo && (
+                <External className="button secondary" href={links.github + '/' + p.repo}>
+                  <Github size={18} />
+                  {t('Repositorio público', 'Public repository')}
+                </External>
+              )}
+            </div>
           )}
-          {p.demo && (
-            <External className="button secondary" href={p.demo}>
-              {t('Ver LeyYa Colombia', 'Visit LeyYa Colombia')}
-              <ArrowUpRight size={16} />
-            </External>
+          {p.webgl && (
+            <p className="compat">
+              {t(
+                'La demo usa WebGL. Si tu navegador no muestra la escena 3D, puedes revisar el código en GitHub.',
+                'The demo uses WebGL. If your browser cannot display the 3D scene, you can explore the code on GitHub.',
+              )}
+            </p>
           )}
         </div>
         <div className="cover">
