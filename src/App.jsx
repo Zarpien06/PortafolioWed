@@ -1,694 +1,787 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Download, ExternalLink, Github, Linkedin, Mail, Phone, MapPin, Code, Database, Smartphone, Globe, Zap, Users, Target, Award, ChevronDown, Send, Sun, Moon } from 'lucide-react';
+import React from 'react'
+import {
+  ArrowDown,
+  ArrowDownToLine,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  Award,
+  BriefcaseBusiness,
+  Check,
+  ChevronDown,
+  CodeXml,
+  Copy,
+  Database,
+  FileQuestion,
+  Github,
+  Globe,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  CirclePlay,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  Sun,
+  X,
+} from 'lucide-react'
+import {
+  siReact,
+  siTypescript,
+  siFlutter,
+  siPython,
+  siNodedotjs,
+  siPostgresql,
+  siDocker,
+  siGit,
+} from 'simple-icons'
+import Demo from './Demo.jsx'
+import Evolution, { JourneyLink } from './Evolution.jsx'
+import Note, { Flow } from './Note.jsx'
+import { notes } from './notes.js'
+import Artwork from './Artwork.jsx'
+import {
+  links,
+  translator,
+  alternate,
+  pathFor,
+  archive,
+  policy,
+  home,
+  cv,
+  profile,
+  certificates,
+  policies,
+} from './content.js'
 
-const Portfolio = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
-  const [activeSection, setActiveSection] = useState('home');
-  const [formData, setFormData] = useState({ name: '', email: '', message: '', type: 'Web' });
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'services', 'contact'];
-      const current = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-      if (current) setActiveSection(current);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    setIsMenuOpen(false);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Aquí conectarías con tu backend o servicio de email
-    console.log('Formulario enviado:', formData);
-    alert('¡Mensaje enviado! Te responderé pronto.');
-    setFormData({ name: '', email: '', message: '', type: 'Web' });
-  };
-
-  const theme = isDark ? 'dark' : '';
-
-  const skills = [
-    { name: 'React', level: 90, icon: '⚛️' },
-    { name: 'React Native', level: 85, icon: '📱' },
-    { name: 'TypeScript', level: 80, icon: '🔷' },
-    { name: 'Tailwind CSS', level: 95, icon: '🎨' },
-    { name: 'Node.js', level: 85, icon: '🟢' },
-    { name: 'Flask', level: 90, icon: '🐍' },
-    { name: 'PostgreSQL', level: 85, icon: '🐘' },
-    { name: 'Flutter', level: 95, icon: '💙' },
-    { name: 'PHP', level: 80, icon: '🟣' },
-    { name: 'Supabase', level: 80, icon: '⚡' }
-  ];
-
-  const projects = [
-    {
-      title: 'FPC - Sistema Automotriz',
-      description: 'Plataforma completa para gestión de talleres con roles diferenciados, seguimiento en tiempo real y generación de reportes.',
-      tech: ['Flask', 'SQLAlchemy', 'MySQL', 'React', 'TypeScript'],
-      image: '/api/placeholder/600/400',
-      demo: '#',
-      repo: '#',
-      featured: true
-    },
-    {
-      title: 'DarkHold Volley Club',
-      description: 'Landing page moderna y responsiva para club deportivo con animaciones fluidas y diseño atractivo.',
-      tech: ['React', 'Tailwind CSS', 'Framer Motion'],
-      image: '/api/placeholder/600/400',
-      demo: 'https://darkholdvolleyclub.netlify.app/',
-      repo: '#',
-      featured: true
-    },
-    {
-      title: 'EduMultipro',
-      description: 'Plataforma educativa para gestión de contenido y acceso a cursos con sistema de usuarios.',
-      tech: ['React', 'Node.js', 'PostgreSQL', 'Tailwind'],
-      image: '/api/placeholder/600/400',
-      demo: 'https://edumultipro.netlify.app/',
-      repo: '#',
-      featured: true
-    },
-    {
-      title: 'NexusFolds',
-      description: 'Sitio experimental con efectos visuales avanzados y animaciones 3D.',
-      tech: ['React', 'Three.js', 'CSS3'],
-      image: '/api/placeholder/600/400',
-      demo: 'https://nexusfolds.netlify.app/',
-      repo: '#'
-    },
-    {
-      title: 'Enny Capez Portfolio',
-      description: 'Portafolio personal con enfoque en diseño visual y experiencia de usuario.',
-      tech: ['React', 'Tailwind CSS', 'Framer Motion'],
-      image: '/api/placeholder/600/400',
-      demo: 'https://ennycapez.netlify.app/',
-      repo: '#'
-    },
-    {
-      title: 'Acuario Dimensional',
-      description: 'Experiencia interactiva con temática acuática y efectos visuales inmersivos.',
-      tech: ['HTML5', 'CSS3', 'JavaScript'],
-      image: '/api/placeholder/600/400',
-      demo: 'https://acuariodimensional.netlify.app/',
-      repo: '#'
-    }
-  ];
-
+function External({ href, children, ...props }) {
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${theme}`}>
-      <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
-        
-        {/* Header */}
-        <header className="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-700">
-          <nav className="container mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
-              <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                 Oscar Cruz
-              </div>
-              
-              <div className="hidden md:flex items-center space-x-8">
-                {['home', 'about', 'skills', 'projects', 'services', 'contact'].map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => scrollTo(item)}
-                    className={`capitalize transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
-                      activeSection === item ? 'text-blue-600 dark:text-blue-400 font-medium' : ''
-                    }`}
-                  >
-                    {item === 'home' ? 'Inicio' : 
-                     item === 'about' ? 'Sobre mí' :
-                     item === 'skills' ? 'Habilidades' :
-                     item === 'projects' ? 'Proyectos' :
-                     item === 'services' ? 'Servicios' :
-                     'Contacto'}
-                  </button>
-                ))}
-                
-                <button
-                  onClick={() => setIsDark(!isDark)}
-                  className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-                >
-                  {isDark ? <Sun size={20} /> : <Moon size={20} />}
-                </button>
-                
+    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+      {children}
+    </a>
+  )
+}
+
+function Brand({ lang }) {
+  return (
+    <a className="brand" href={home(lang)}>
+      <CodeXml aria-hidden="true" size={32} strokeWidth={2.6} />
+      Oscar Cruz
+    </a>
+  )
+}
+
+function Header({ lang, page, t }) {
+  const other = alternate(lang)
+  const onHome = page === 'home'
+  const section =
+    page === 'evolution'
+      ? 'experience'
+      : page.startsWith('note-')
+        ? 'skills'
+        : ['404', 'policy'].includes(page)
+          ? null
+          : 'projects'
+  const nav = [
+    ['home', t('Inicio', 'Home')],
+    ['projects', t('Proyectos', 'Projects')],
+    ['experience', t('Experiencia', 'Experience')],
+    ['skills', t('Habilidades', 'Skills')],
+    ['education', t('Formación', 'Education')],
+  ]
+  const href = (id) => (onHome ? '' : home(lang)) + '#' + id
+  return (
+    <header>
+      <a className="skip" href="#main">
+        {t('Saltar al contenido', 'Skip to content')}
+      </a>
+      <div className="wrap bar">
+        <Brand lang={lang} />
+        <nav id="nav" aria-label={t('Navegación principal', 'Main navigation')}>
+          {nav.map(([id, name]) => (
+            <a
+              key={id}
+              data-section={id}
+              aria-current={(onHome ? id === 'home' : id === section) ? 'location' : undefined}
+              href={href(id)}
+            >
+              {name}
+            </a>
+          ))}
+          <a className="mobile-contact" href={href('contact')}>
+            {t('Contacto', 'Contact')}
+          </a>
+        </nav>
+        <div className="tools">
+          <details className="language">
+            <summary aria-label={t('ES, idioma español', 'EN, English language')}>
+              <Globe size={17} />
+              {lang.toUpperCase()}
+              <ChevronDown size={14} />
+            </summary>
+            <div className="lang-list">
+              {['es', 'en'].map((l) => (
                 <a
-                  href="mailto:oscarcruzsena2006@gmail.com"
-                  className="px-6 py-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-lg font-medium hover:scale-105 transition-transform"
+                  key={l}
+                  href={page === '404' ? home(l) : pathFor(l, page)}
+                  lang={l}
+                  hrefLang={l}
+                  aria-current={l === lang ? 'page' : undefined}
+                  data-alt={l === other ? 'yes' : 'no'}
                 >
-                  Contrátame
+                  {l === 'es' ? 'Español' : 'English'}
+                  {l === lang && <Check size={16} />}
+                </a>
+              ))}
+            </div>
+          </details>
+          <span className="divider" />
+          <button
+            className="theme icon-btn"
+            aria-label={t('Cambiar tema claro u oscuro', 'Toggle light or dark mode')}
+          >
+            <Sun className="sun" size={21} />
+            <Moon className="moon" size={21} />
+          </button>
+          <a className="button small" href={href('contact')}>
+            {t('Contacto', 'Contact')}
+            <ArrowUpRight size={17} />
+          </a>
+          <button
+            className="menu icon-btn"
+            aria-label={t('Menú de navegación', 'Navigation menu')}
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <Menu className="open" />
+            <X className="close" />
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function Hero({ lang, t, data }) {
+  return (
+    <section className="hero" id="home">
+      <div className="wrap intro">
+        <div className="bio">
+          <div className="meta">
+            <span className="available">
+              <i />
+              {t('Abierto a oportunidades', 'Open to opportunities')}
+            </span>
+            <span className="city">
+              <MapPin size={16} />
+              Bogotá, Colombia
+            </span>
+          </div>
+          <h1>
+            Oscar Cruz<span>.</span>
+          </h1>
+          <p className="role">{data.role}</p>
+          <p className="summary">{data.intro}</p>
+          <div className="actions">
+            <a className="button" href="#projects">
+              {t('Ver proyectos', 'View projects')}
+              <ArrowDown size={18} />
+            </a>
+            <a className="button secondary" href={cv(lang)} download>
+              <ArrowDownToLine size={18} />
+              {t('Descargar CV', 'Download CV')}
+            </a>
+          </div>
+          <div className="socials">
+            <External href={links.github}>
+              <Github />
+              GitHub
+            </External>
+            <External href={links.linkedin}>
+              <Linkedin />
+              LinkedIn
+            </External>
+            <a href={'mailto:' + links.email}>
+              <Mail />
+              {t('Correo', 'Email')}
+            </a>
+          </div>
+        </div>
+        <div className="visual" aria-hidden="true">
+          <div className="grid-art" />
+          <div className="symbols">
+            <span>&lt;/&gt;</span>
+            <span>{'{ }'}</span>
+            <span>+</span>
+            <span>+</span>
+          </div>
+          <img
+            src="/oscar.webp"
+            srcSet="/oscar-624.webp 624w, /oscar-720.webp 720w, /oscar.webp 1536w"
+            sizes="(max-width:740px) 90vw, (max-width:1360px) 46vw, 614px"
+            width="1536"
+            height="1024"
+            alt=""
+            fetchPriority="high"
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Projects({ list, t, lang, all = false }) {
+  const categories = {
+    all: t('Todos', 'All'),
+    demo: t('En línea', 'Live sites'),
+    web: 'Web',
+    mobile: t('Móvil', 'Mobile'),
+    data: t('Datos', 'Data'),
+  }
+  return (
+    <section id="projects" className={'wrap section ' + (all ? 'archive' : 'featured')}>
+      {all ? (
+        <>
+          <a className="back" href={home(lang) + '#projects'}>
+            <ArrowLeft />
+            {t('Volver al inicio', 'Back home')}
+          </a>
+          <h1>
+            {t('Todos los proyectos', 'All projects')}
+            <span>.</span>
+          </h1>
+          <div className="filters">
+            <div className="choices" role="group" aria-label={t('Categoría', 'Category')}>
+              {Object.entries(categories).map(([id, label]) => (
+                <button type="button" key={id} data-filter={id} aria-pressed={id === 'all'}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <label className="search">
+              <Search size={18} />
+              <input
+                type="search"
+                aria-label={t('Buscar proyectos o tecnologías', 'Search projects or technologies')}
+                placeholder={t('Proyecto o tecnología', 'Project or technology')}
+              />
+            </label>
+          </div>
+          <p role="status" className="count" data-label={t('proyectos', 'projects')}>
+            {list.length} {t('proyectos', 'projects')}
+          </p>
+          <div className="empty" hidden>
+            <p>{t('No encontré proyectos con esos filtros.', 'No projects matched your filters.')}</p>
+            <button className="button secondary" type="button">
+              {t('Limpiar filtros', 'Clear filters')}
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className="section-head">
+          <h2>
+            {t('Proyectos destacados', 'Featured projects')}
+            <span>.</span>
+          </h2>
+          <a className="text-link" href={archive(lang)}>
+            {t('Ver todos', 'View all')}
+            <ArrowRight size={18} />
+          </a>
+        </div>
+      )}
+      <div className="cards">
+        {(all ? list : list.slice(0, 3)).map((p) => (
+          <article
+            className="card"
+            data-live={p.demo || p.simulation ? 'yes' : undefined}
+            key={p.id}
+            data-type={p.type}
+            data-words={p.tools.join(' ') + ' ' + categories[p.type]}
+          >
+            <a className="case-link" href={pathFor(lang, p.id)}>
+              <div className="cover">
+                <Artwork lang={lang} project={p} />
+              </div>
+              <div className="caption">
+                <div className="card-title">
+                  {all ? <h2>{p.title}</h2> : <h3>{p.title}</h3>}
+                  <ArrowUpRight size={21} />
+                </div>
+                <p>{p.summary}</p>
+                <div className="tags">
+                  {p.tools.slice(0, 3).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </a>
+            {p.simulation && (
+              <div className="quick-links simulation">
+                <a href={pathFor(lang, 'demo')}>
+                  <CirclePlay size={18} />
+                  {t('Probar venta sin conexión', 'Try an offline sale')}
+                  <ArrowRight size={16} />
                 </a>
               </div>
-
-              <div className="md:hidden flex items-center space-x-4">
-                <button
-                  onClick={() => setIsDark(!isDark)}
-                  className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
-                >f
-                  {isDark ? <Sun size={20} /> : <Moon size={20} />}
-                </button>
-                <button
-                  onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="p-2"
-                >
-                  {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
-              </div>
-            </div>
-
-            {/* Mobile Menu */}
-            {isMenuOpen && (
-              <div className="md:hidden mt-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                {['home', 'about', 'skills', 'projects', 'services', 'contact'].map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => scrollTo(item)}
-                    className="block w-full text-left py-2 capitalize hover:text-blue-600 dark:hover:text-blue-400"
+            )}
+            {all && (p.demo || p.repo) && (
+              <div className="quick-links">
+                {p.demo && (
+                  <External
+                    href={p.demo}
+                    aria-label={
+                      (p.siteLabel || t('Ver demo', 'Live demo') + (p.webgl ? ' · WebGL' : '')) +
+                      ' ' +
+                      p.title
+                    }
                   >
-                    {item === 'home' ? 'Inicio' : 
-                     item === 'about' ? 'Sobre mí' :
-                     item === 'skills' ? 'Habilidades' :
-                     item === 'projects' ? 'Proyectos' :
-                     item === 'services' ? 'Servicios' :
-                     'Contacto'}
-                  </button>
+                    {p.siteLabel || t('Ver demo', 'Live demo') + (p.webgl ? ' · WebGL' : '')}
+                    <ArrowUpRight size={15} />
+                  </External>
+                )}
+                {p.repo && (
+                  <External href={links.github + '/' + p.repo} aria-label={'GitHub · ' + p.title}>
+                    <Github size={16} />
+                    GitHub
+                  </External>
+                )}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+      {!all && (
+        <div className="public-work">
+          <h3>{t('Proyectos públicos', 'Public projects')}</h3>
+          {['leyya', 'nexus', 'darkhold'].map((key) => {
+            const p = list.find((item) => item.id === key)
+            const name = key === 'leyya' ? 'LeyYa Colombia' : p.title
+            return (
+              <div key={key}>
+                <External href={p.demo}>
+                  {name} <ArrowUpRight size={16} />
+                </External>
+                {p.repo && (
+                  <External href={links.github + '/' + p.repo} aria-label={'GitHub · ' + name}>
+                    <Github size={17} />
+                  </External>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}
+
+function Experience({ data, t, lang, list }) {
+  return (
+    <section id="experience" className="wrap section split">
+      <div>
+        <h2>
+          {t('Experiencia', 'Experience')}
+          <span>.</span>
+        </h2>
+        <a href={cv(lang)} download className="text-link">
+          <ArrowDownToLine size={18} />
+          {t('Hoja de vida en PDF', 'Résumé in PDF')}
+        </a>
+        <JourneyLink t={t} lang={lang} />
+      </div>
+      <div className="timeline">
+        {data.jobs.map((job) => (
+          <article key={job.role}>
+            <div className="line">
+              <h3>{job.role}</h3>
+              <span className="date">{job.date}</span>
+            </div>
+            <div className="org">
+              <BriefcaseBusiness size={16} />
+              {job.company}
+            </div>
+            <p>{job.text}</p>
+            {!!job.projects.length && (
+              <div className="related">
+                {job.projects.map((key) => (
+                  <a href={pathFor(lang, key)} key={key}>
+                    {list.find((p) => p.id === key).title}
+                    <ArrowUpRight size={14} />
+                  </a>
                 ))}
               </div>
             )}
-          </nav>
-        </header>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
 
-        {/* Hero Section */}
-        <section id="home" className="pt-20 pb-16 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-900 dark:to-blue-900/20">
-          <div className="container mx-auto px-4 py-16">
-            <div className="flex flex-col lg:flex-row items-center gap-12">
-              <div className="lg:w-1/2 space-y-6">
-                <div className="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-sm font-medium">
-                  👋 Disponible para oportunidades
-                </div>
-                
-                <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
-                  Construyo{' '}
-                  <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 bg-clip-text text-transparent">
-                    experiencias digitales
-                  </span>{' '}
-                  que impulsan ideas
-                </h1>
-                
-                <h2 className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300">
-                  Full Stack Developer • 20 años • Bogotá, Colombia
-                </h2>
-                
-                <div className="flex flex-wrap gap-4 text-sm">
-                  <div className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-                    <Zap className="text-yellow-500" size={16} />
-                    Entregas rápidas con calidad
-                  </div>
-                  <div className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-                    <Database className="text-green-500" size={16} />
-                    APIs seguras + JWT
-                  </div>
-                  <div className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-                    <Smartphone className="text-blue-500" size={16} />
-                    Apps responsivas
-                  </div>
-                </div>
-                
-                <div className="flex flex-wrap gap-4">
-                  <button
-                    onClick={() => scrollTo('projects')}
-                    className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl font-medium hover:scale-105 transition-transform shadow-lg"
-                  >
-                    Ver Proyectos
-                  </button>
-                  <button
-                    onClick={() => scrollTo('contact')}
-                    className="px-8 py-4 border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 rounded-xl font-medium hover:bg-blue-600 hover:text-white dark:hover:bg-blue-400 dark:hover:text-gray-900 transition-colors"
-                  >
-                    Hablemos
-                  </button>
-                </div>
-                
-                <div className="flex items-center gap-6 pt-4">
-                  <a href="https://github.com/Zarpien06" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                    <Github size={24} />
-                  </a>
-                  <a href="https://www.linkedin.com/in/oscarcruz-dev?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                    <Linkedin size={24} />
-                  </a>
-                  <a href="mailto:oscarcruzsena2006@gmail.com" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                    <Mail size={24} />
-                  </a>
-                  <a href="https://wa.me/573227813912" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                    <Phone size={24} />
-                  </a>
-                </div>
-              </div>
-              
-              <div className="lg:w-1/2">
-                <div className="relative">
-                  <div className="w-80 h-80 mx-auto bg-gradient-to-br from-blue-400 to-purple-600 rounded-full opacity-20 animate-pulse"></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-8xl">🚀</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="text-center animate-bounce">
-            <ChevronDown className="mx-auto text-blue-600 dark:text-blue-400" size={32} />
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="py-20 bg-white dark:bg-gray-900">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center space-y-8">
-              <h2 className="text-4xl font-bold">
-                Hola, soy <span className="text-blue-600 dark:text-blue-400">Oscar Cruz</span>
-              </h2>
-              
-              <div className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed space-y-4">
-              <p>
-                Soy un desarrollador full stack de <strong>20 años</strong> apasionado por crear soluciones digitales que marquen la diferencia.
-                Actualmente estudio <strong>Análisis y Desarrollo de Software en el SENA</strong> y complemento mi formación con proyectos reales
-                que combinan tecnologías modernas, diseño funcional y código limpio.
-             </p>
-
-             <p>
-              He trabajado como desarrollador en <strong>Editorial Planeta Colombiana</strong>, donde participé en el desarrollo de una aplicación móvil en <strong>Flutter</strong> para la <strong>FILBo (Feria Internacional del Libro de Bogotá)</strong>, además de un software interno para el área de cartera enfocado en la gestión y optimización de procesos financieros.
-             </p>
-            </div>
-              
-              <div className="grid md:grid-cols-3 gap-8 mt-12">
-                <div className="p-6 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-2xl">
-                  <div className="text-3xl mb-4">🎯</div>
-                  <h3 className="text-xl font-semibold mb-2">Orientado a Resultados</h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Cada línea de código tiene un propósito. Me enfoco en crear soluciones que realmente resuelvan problemas.
-                  </p>
-                </div>
-                
-                <div className="p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-2xl">
-                  <div className="text-3xl mb-4">🚀</div>
-                  <h3 className="text-xl font-semibold mb-2">Aprendizaje Continuo</h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    La tecnología evoluciona rápido, y yo también. Siempre estoy aprendiendo nuevas herramientas y mejores prácticas.
-                  </p>
-                </div>
-                
-                <div className="p-6 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl">
-                  <div className="text-3xl mb-4">🤝</div>
-                  <h3 className="text-xl font-semibold mb-2">Trabajo en Equipo</h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Utilizo metodologías ágiles y herramientas como Trello para colaborar efectivamente en proyectos.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Skills Section */}
-        <section id="skills" className="py-20 bg-gray-50 dark:bg-gray-800">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold mb-4">Habilidades & Tecnologías</h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300">
-                Las herramientas que domino para construir experiencias increíbles
-              </p>
-            </div>
-            
-            <div className="max-w-4xl mx-auto">
-              <div className="grid md:grid-cols-2 gap-8">
-                {skills.map((skill, index) => (
-                  <div key={skill.name} className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-lg">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <span className="text-2xl">{skill.icon}</span>
-                        <span className="text-lg font-semibold">{skill.name}</span>
-                      </div>
-                      <span className="text-blue-600 dark:text-blue-400 font-medium">{skill.level}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
-                      <div 
-                        className="bg-gradient-to-r from-blue-600 to-cyan-500 h-3 rounded-full transition-all duration-1000 ease-out"
-                        style={{ width: `${skill.level}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              
-              <div className="mt-12 grid md:grid-cols-4 gap-6 text-center">
-                <div className="p-4">
-                  <div className="text-3xl mb-2">🌐</div>
-                  <h3 className="font-semibold">Frontend</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">React, TypeScript, Tailwind</p>
-                </div>
-                <div className="p-4">
-                  <div className="text-3xl mb-2">⚙️</div>
-                  <h3 className="font-semibold">Backend</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Node.js, Flask, APIs REST</p>
-                </div>
-                <div className="p-4">
-                  <div className="text-3xl mb-2">📱</div>
-                  <h3 className="font-semibold">Móvil</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">React Native, Flutter</p>
-                </div>
-                <div className="p-4">
-                  <div className="text-3xl mb-2">🗄️</div>
-                  <h3 className="font-semibold">Base de Datos</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">PostgreSQL, Supabase</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Projects Section */}
-        <section id="projects" className="py-20 bg-white dark:bg-gray-900">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold mb-4">Proyectos Destacados</h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300">
-                Soluciones reales construidas con tecnologías modernas
-              </p>
-            </div>
-            
-            <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
-              {projects.map((project, index) => (
-                <div 
-                  key={project.title}
-                  className={`bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 ${
-                    project.featured ? 'lg:col-span-1 lg:row-span-1' : ''
-                  }`}
-                >
-                  <div className="aspect-video bg-gradient-to-br from-blue-400 to-purple-600 p-8 flex items-center justify-center text-white text-6xl">
-                    {index === 0 ? '🚗' : index === 1 ? '🏐' : index === 2 ? '📚' : index === 3 ? '🌀' : index === 4 ? '🎨' : '🐠'}
-                  </div>
-                  
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">{project.description}</p>
-                    
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tech.map((tech) => (
-                        <span 
-                          key={tech}
-                          className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 text-xs rounded-full"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    
-                    <div className="flex gap-3">
-                      <a 
-                        href={project.demo}
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                      >
-                        <ExternalLink size={16} />
-                        Demo
-                      </a>
-                      <a 
-                        href={project.repo}
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-                      >
-                        <Github size={16} />
-                        Código
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            
-            <div className="text-center mt-12">
-              <a 
-                href="https://github.com/Zarpien06"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-medium hover:scale-105 transition-transform"
-              >
-                <Github size={20} />
-                Ver todos en GitHub
+function Skills({ data, t, lang, list }) {
+  const icons = [Smartphone, CodeXml, Database]
+  return (
+    <section id="skills" className="wrap section">
+      <h2>
+        {t('Habilidades', 'Skills')}
+        <span>.</span>
+      </h2>
+      <div className="stack">
+        {[siReact, siTypescript, siFlutter, siPython, siNodedotjs, siPostgresql, siDocker, siGit].map(
+          (icon) => (
+            <span key={icon.title}>
+              <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                <path d={icon.path} />
+              </svg>
+              {icon.title}
+            </span>
+          ),
+        )}
+      </div>
+      <div className="skills">
+        {data.focus.map(([name, desc, id], i) => {
+          const Icon = icons[i]
+          return (
+            <div key={name}>
+              <h3>
+                <Icon size={20} />
+                {name}
+              </h3>
+              <p>{desc}</p>
+              <a href={pathFor(lang, id)} className="text-link">
+                {list.find((p) => p.id === id).title} <ArrowRight size={16} />
               </a>
             </div>
-          </div>
-        </section>
-
-        {/* Services Section */}
-        <section id="services" className="py-20 bg-gray-50 dark:bg-gray-800">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold mb-4">¿Cómo puedo ayudarte?</h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300">
-                Servicios que ofrezco para impulsar tu proyecto
-              </p>
-            </div>
-            
-            <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
-              <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
-                <div className="text-4xl mb-4">🌐</div>
-                <h3 className="text-xl font-bold mb-4">Desarrollo Web Full Stack</h3>
-                <ul className="text-gray-600 dark:text-gray-300 space-y-2 mb-6">
-                  <li>• Landing pages modernas y responsivas</li>
-                  <li>• Dashboards y aplicaciones complejas</li>
-                  <li>• APIs REST seguras con documentación</li>
-                  <li>• Integración con bases de datos</li>
-                </ul>
-                <div className="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                  React • Node.js • Flask • PostgreSQL
-                </div>
-              </div>
-              
-              <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
-                <div className="text-4xl mb-4">📱</div>
-                <h3 className="text-xl font-bold mb-4">Desarrollo Móvil</h3>
-                <ul className="text-gray-600 dark:text-gray-300 space-y-2 mb-6">
-                  <li>• Apps nativas multiplataforma</li>
-                  <li>• UI/UX optimizada para móviles</li>
-                  <li>• Integración con APIs y servicios</li>
-                  <li>• Performance y experiencia fluida</li>
-                </ul>
-                <div className="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                  React Native • Flutter (en formación)
-                </div>
-              </div>
-              
-              <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
-                <div className="text-4xl mb-4">🔐</div>
-                <h3 className="text-xl font-bold mb-4">APIs & Backend</h3>
-                <ul className="text-gray-600 dark:text-gray-300 space-y-2 mb-6">
-                  <li>• APIs REST seguras con JWT</li>
-                  <li>• Documentación con Swagger</li>
-                  <li>• Integración con Supabase</li>
-                  <li>• Pruebas con Postman</li>
-                </ul>
-                <div className="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                  FastAPI • Express • Supabase • PostgreSQL
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900 text-white">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-16">
-                <h2 className="text-4xl font-bold mb-4">¿Construimos algo increíble juntos?</h2>
-                <p className="text-xl text-blue-100">
-                  Cuéntame tu idea y te propongo una solución. Disponible para prácticas, freelance y trabajo remoto.
-                </p>
-              </div>
-              
-              <div className="grid lg:grid-cols-2 gap-12">
-                <div className="space-y-8">
-                  <div>
-                    <h3 className="text-2xl font-bold mb-6">Información de Contacto</h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-4">
-                        <Mail className="text-blue-300" size={24} />
-                        <div>
-                          <p className="font-medium">Email</p>
-                          <a href="mailto:oscarcruzsena2006@gmail.com" className="text-blue-300 hover:text-blue-200">
-                            oscarcruzsena2006@gmail.com
-                          </a>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center gap-4">
-                        <Phone className="text-blue-300" size={24} />
-                        <div>
-                          <p className="font-medium">WhatsApp</p>
-                          <a href="https://wa.me/573227813912" className="text-blue-300 hover:text-blue-200">
-                            +57 322 781 3912
-                          </a>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center gap-4">
-                        <MapPin className="text-blue-300" size={24} />
-                        <div>
-                          <p className="font-medium">Ubicación</p>
-                          <p className="text-blue-300">Bogotá, Colombia</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-2xl font-bold mb-6">Redes Sociales</h3>
-                    <div className="flex gap-4">
-                      <a href="https://github.com/Zarpien06" className="p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-                        <Github size={24} />
-                      </a>
-                      <a href="https://www.linkedin.com/in/oscarcruz-dev?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" className="p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-                        <Linkedin size={24} />
-                      </a>
-                      <a href="mailto:oscarcruzsena2006@gmail.com" className="p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-                        <Mail size={24} />
-                      </a>
-                      <a href="https://wa.me/573227813912" className="p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-                        <Phone size={24} />
-                      </a>
-                    </div>
-                  </div>
-                  
-                  <div className="p-6 bg-white/10 rounded-2xl backdrop-blur-sm">
-                    <h4 className="font-bold mb-2">💼 ¡Busco Oportunidades!</h4>
-                    <p className="text-blue-100">
-                      Disponible para prácticas profesionales, contrato de aprendizaje, freelance o trabajo remoto. 
-                      ¿Tu empresa necesita un desarrollador full stack junior con ganas de aprender y aportar?
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
-                  <h3 className="text-2xl font-bold mb-6">Envíame un Mensaje</h3>
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Nombre</label>
-                      <input
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-300 text-white placeholder-white/60"
-                        placeholder="Tu nombre"
-                        required
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Email</label>
-                      <input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-300 text-white placeholder-white/60"
-                        placeholder="tu@email.com"
-                        required
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Tipo de Proyecto</label>
-                      <select
-                        value={formData.type}
-                        onChange={(e) => setFormData({...formData, type: e.target.value})}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-300 text-white"
-                      >
-                        <option value="Web">Desarrollo Web</option>
-                        <option value="Mobile">App Móvil</option>
-                        <option value="API">API/Backend</option>
-                        <option value="Practicas">Prácticas/Trabajo</option>
-                        <option value="Otro">Otro</option>
-                      </select>
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Mensaje</label>
-                      <textarea
-                        value={formData.message}
-                        onChange={(e) => setFormData({...formData, message: e.target.value})}
-                        rows={4}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-blue-300 text-white placeholder-white/60 resize-none"
-                        placeholder="Cuéntame sobre tu proyecto o la oportunidad..."
-                        required
-                      ></textarea>
-                    </div>
-                    
-                    <button
-                      type="submit"
-                      className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-lg font-medium hover:scale-[1.02] transition-transform shadow-lg"
-                    >
-                      <Send size={20} />
-                      Enviar Mensaje
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="bg-gray-900 dark:bg-black text-white py-12">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="text-center md:text-left">
-                <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-2">
-                  Oscar Cruz
-                </div>
-                <p className="text-gray-400">
-                  Desarrollador Full Stack • Construyendo el futuro, una línea de código a la vez
-                </p>
-              </div>
-              
-              <div className="flex items-center gap-6">
-                <a href="https://github.com/Zarpien06" className="text-gray-400 hover:text-white transition-colors">
-                  <Github size={24} />
-                </a>
-                <a href="https://www.linkedin.com/in/oscarcruz-dev?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" className="text-gray-400 hover:text-white transition-colors">
-                  <Linkedin size={24} />
-                </a>
-                <a href="mailto:oscarcruzsena2006@gmail.com" className="text-gray-400 hover:text-white transition-colors">
-                  <Mail size={24} />
-                </a>
-                <a href="https://wa.me/573227813912" className="text-gray-400 hover:text-white transition-colors">
-                  <Phone size={24} />
-                </a>
-              </div>
-            </div>
-            
-            <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-              <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p className="text-gray-400 text-sm">
-                  © {new Date().getFullYear()} Oscar Cruz. Todos los derechos reservados.
-                </p>
-                <p className="text-gray-400 text-sm">
-                </p>
-              </div>
-            </div>
-          </div>
-        </footer>
+          )
+        })}
       </div>
-    </div>
-  );
-};
+      <details className="toolbox">
+        <summary>
+          {t('Todas las tecnologías y herramientas', 'All technologies and tools')} <ChevronDown size={17} />
+        </summary>
+        <div className="skills">
+          {data.skills.map(([name, text]) => (
+            <div key={name}>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </details>
+      <div className="split lab" id="notes">
+        <h3>{t('Notas técnicas', 'Technical notes')}</h3>
+        <div>
+          {notes(lang).map((note) => (
+            <a key={note.id} href={pathFor(lang, note.id)} className="note-link">
+              <span>
+                <small>{note.tag}</small>
+                {note.title}
+              </span>
+              <ArrowRight size={19} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
-export default Portfolio;
+function Education({ lang, t, data }) {
+  function credential([name, issuer, date]) {
+    const formatted = new Intl.DateTimeFormat(lang, {
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(date + '-01'))
+    return (
+      <li key={name}>
+        <Award size={20} />
+        <div>
+          <h4>{name}</h4>
+          <p>
+            {issuer} · <time dateTime={date}>{formatted}</time>
+          </p>
+        </div>
+      </li>
+    )
+  }
+  return (
+    <section id="education" className="wrap section">
+      <h2>
+        {t('Formación', 'Education')}
+        <span>.</span>
+      </h2>
+      <div className="degree">
+        <GraduationCap size={32} />
+        <div>
+          <h3>{data.degree}</h3>
+          <p>Servicio Nacional de Aprendizaje (SENA) · Bogotá</p>
+        </div>
+        <div className="date">{data.dates}</div>
+      </div>
+      <div className="section-head">
+        <h3>{t('Cursos y certificaciones', 'Courses and credentials')}</h3>
+        <External className="text-link" href={links.credly}>
+          {t('Ver 8 insignias en Credly', 'View 8 badges on Credly')}
+          <ArrowUpRight size={17} />
+        </External>
+      </div>
+      <ul className="certs">{certificates.slice(0, 4).map(credential)}</ul>
+      <details className="more">
+        <summary>
+          <span className="expand">{t('Ver las otras 8 credenciales', 'View 8 more credentials')}</span>
+          <span className="collapse">{t('Mostrar menos', 'Show fewer')}</span>
+          <ChevronDown size={18} />
+        </summary>
+        <ul className="certs">{certificates.slice(4).map(credential)}</ul>
+      </details>
+      <p className="community">
+        {t(
+          'Formación complementaria en ciberseguridad, IA y datos con AvanzaTEC y Cisco Networking Academy. Asistí a DevFest Bogotá 2026 y participo en Google Developer Program.',
+          'Additional training in cybersecurity, AI and data through AvanzaTEC and Cisco Networking Academy. I attended DevFest Bogotá 2026 and participate in the Google Developer Program.',
+        )}
+      </p>
+    </section>
+  )
+}
+
+function Contact({ t }) {
+  return (
+    <section id="contact">
+      <div className="wrap">
+        <h2>
+          {t('Hablemos', 'Get in touch')}
+          <span>.</span>
+        </h2>
+        <p>
+          {t(
+            'Busco oportunidades de desarrollo full stack. Si tienes un proyecto o una vacante en mente, escríbeme.',
+            'I’m looking for full stack development roles. If you have a project or an opening in mind, I’d love to hear from you.',
+          )}
+        </p>
+        <div className="contact-links">
+          <a className="text-link" href={'mailto:' + links.email}>
+            <Mail size={20} />
+            {links.email}
+          </a>
+          <button className="icon-btn copy" aria-label={t('Copiar correo', 'Copy email')}>
+            <Copy size={17} />
+          </button>
+          <External className="button secondary" href={links.linkedin}>
+            LinkedIn
+            <ArrowUpRight size={17} />
+          </External>
+        </div>
+        <div
+          role="status"
+          className="copy-status"
+          data-ok={t('Correo copiado', 'Email copied')}
+          data-fail={t('Selecciona el correo para copiarlo.', 'Select the address to copy it.')}
+        />
+      </div>
+    </section>
+  )
+}
+
+function CaseStudy({ t, lang, page, list }) {
+  const p = list.find((project) => project.id === page)
+  const next = list[(list.indexOf(p) + 1) % list.length]
+  return (
+    <article className="wrap detail">
+      <a className="back" href={archive(lang)}>
+        <ArrowLeft />
+        {t('Todos los proyectos', 'All projects')}
+      </a>
+      <div className="case-intro">
+        <div>
+          <p className="eyebrow">
+            {p.work
+              ? t('Experiencia profesional', 'Professional work')
+              : t('Proyecto de portafolio', 'Portfolio project')}
+          </p>
+          <h1>
+            {p.title}
+            <span>.</span>
+          </h1>
+          <p className="summary">{p.summary}</p>
+          <div className="tags">
+            {p.tools.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+          {p.simulation && (
+            <div className="case-actions">
+              <a className="button" href={pathFor(lang, 'demo')}>
+                <CirclePlay size={19} />
+                {t('Probar simulador', 'Try the simulator')}
+              </a>
+            </div>
+          )}
+          {(p.demo || p.repo) && (
+            <div className="case-actions">
+              {p.demo && (
+                <External className="button" href={p.demo}>
+                  {p.siteLabel || t('Ver demo', 'Live demo')} <ArrowUpRight size={16} />
+                </External>
+              )}
+              {p.repo && (
+                <External className="button secondary" href={links.github + '/' + p.repo}>
+                  <Github size={18} />
+                  {t('Repositorio público', 'Public repository')}
+                </External>
+              )}
+            </div>
+          )}
+          {p.webgl && (
+            <p className="compat">
+              {t(
+                'La demo usa WebGL. Si tu navegador no muestra la escena 3D, puedes revisar el código en GitHub.',
+                'The demo uses WebGL. If your browser cannot display the 3D scene, you can explore the code on GitHub.',
+              )}
+            </p>
+          )}
+        </div>
+        <div className="cover">
+          <Artwork project={p} lang={lang} />
+        </div>
+      </div>
+      <div className="story">
+        <h2>{t('El reto', 'The challenge')}</h2>
+        <p>{p.problem}</p>
+        <h2>{t('Qué hice y por qué', 'What I did and why')}</h2>
+        <p>{p.approach}</p>
+        {p.id === 'traspasos' && <Flow t={t} />}
+        {p.design && (
+          <>
+            <h2>{t('Cómo se sincronizan las ventas', 'How sales sync')}</h2>
+            <p>{p.design}</p>
+          </>
+        )}
+        <h2>{p.simulation ? t('Resultados del piloto', 'Pilot results') : t('Resultado', 'Outcome')}</h2>
+        <p>{p.result}</p>
+        {p.work && (
+          <p className="note">
+            <ShieldCheck size={20} />
+            {t(
+              'Proyecto interno. La ilustración es conceptual y los datos son de ejemplo.',
+              'Internal project. The illustration is a mockup with sample data.',
+            )}
+          </p>
+        )}
+        {['traspasos', 'pos', 'datafono'].includes(p.id) && (
+          <div className="related">
+            <a href={pathFor(lang, p.id === 'traspasos' ? 'note-flutter-sqlite' : 'note-qa')}>
+              {p.id === 'traspasos'
+                ? t('Cómo funciona la sincronización', 'How synchronization works')
+                : t('Cómo pruebo una demo', 'How I test a demo')}{' '}
+              <ArrowRight size={15} />
+            </a>
+          </div>
+        )}
+        {p.related && p.related !== next.id && (
+          <div className="related">
+            <a href={pathFor(lang, p.related)}>
+              {list.find((it) => it.id === p.related).title} <ArrowRight size={15} />
+            </a>
+          </div>
+        )}
+        <a className="text-link" href={pathFor(lang, next.id)}>
+          {t('Siguiente proyecto', 'Next project')} · {next.title}
+          <ArrowRight size={18} />
+        </a>
+      </div>
+    </article>
+  )
+}
+
+function Policy({ lang, t }) {
+  return (
+    <article className="wrap detail legal">
+      <a className="back" href={home(lang)}>
+        <ArrowLeft />
+        {t('Volver al inicio', 'Back home')}
+      </a>
+      <h1>
+        {t('Privacidad y uso', 'Privacy and use')}
+        <span>.</span>
+      </h1>
+      <div className="story">
+        {policies(lang).map(([title, body]) => (
+          <React.Fragment key={title}>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </React.Fragment>
+        ))}
+        <a className="text-link" href={'mailto:' + links.email}>
+          {links.email}
+        </a>
+        <br />
+        <External href="https://www.netlify.com/privacy/" className="text-link">
+          {t('Política de Netlify', 'Netlify privacy policy')}
+          <ArrowUpRight size={16} />
+        </External>
+      </div>
+    </article>
+  )
+}
+
+export default function App({ lang, page, list }) {
+  const t = translator(lang)
+  const data = profile(lang)
+  const props = { lang, t, page, data, list }
+  return (
+    <>
+      <Header {...props} />
+      <main id="main">
+        {page === 'home' ? (
+          <>
+            <Hero {...props} />
+            <Projects {...props} />
+            <Experience {...props} />
+            <Skills {...props} />
+            <Education {...props} />
+            <Contact {...props} />
+          </>
+        ) : page === 'archive' ? (
+          <Projects {...props} all />
+        ) : page === 'evolution' ? (
+          <Evolution {...props} />
+        ) : page.startsWith('note-') ? (
+          <Note {...props} />
+        ) : page === 'demo' ? (
+          <Demo {...props} />
+        ) : page === 'policy' ? (
+          <Policy {...props} />
+        ) : page === '404' ? (
+          <section className="wrap detail">
+            <FileQuestion />
+            <h1>
+              404<span>.</span>
+            </h1>
+            <p>{t('Esta página no existe.', 'This page does not exist.')}</p>
+            <a className="button" href={home(lang)}>
+              {t('Volver al inicio', 'Back home')}
+            </a>
+          </section>
+        ) : (
+          <CaseStudy {...props} />
+        )}
+      </main>
+      <footer>
+        <div className="wrap">
+          <span>© 2026 Oscar Cruz</span>
+          <a href={pathFor(lang, 'evolution')}>{t('Mi evolución', 'My journey')}</a>
+          <a href={policy(lang)}>{t('Privacidad y uso', 'Privacy and use')}</a>
+          <a href="#top">
+            {t('Volver arriba', 'Back to top')}
+            <ArrowUp size={16} />
+          </a>
+        </div>
+      </footer>
+    </>
+  )
+}

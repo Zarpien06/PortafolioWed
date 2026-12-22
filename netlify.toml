@@ -3,4 +3,16 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "18.20.4"
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/contacto"
+  to = "/#contact"
+  status = 301
+
+[[redirects]]
+  from = "/sobre-mi"
+  to = "/#experience"
+  status = 301
+
+# scripts/delivery.js writes dist/_headers using the final asset hashes.
