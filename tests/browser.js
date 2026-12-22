@@ -3,6 +3,7 @@ import { chromium, firefox, webkit } from '@playwright/test'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from 'vite'
 import { languages, pathFor } from '../src/content.js'
+import { notes } from '../src/notes.js'
 import { getProjects } from '../src/projects.js'
 
 const engine = { chromium, firefox, webkit }[process.env.BROWSER || 'chromium']
@@ -45,15 +46,33 @@ const checkSize = async (width) => {
 }
 try {
   for (const lang of languages) {
-    for (const key of ['home', 'archive', 'policy', 'demo', ...getProjects(lang).map((p) => p.id)]) {
+    for (const key of [
+      'home',
+      'archive',
+      'policy',
+      'demo',
+      'evolution',
+      ...notes(lang).map((n) => n.id),
+      ...getProjects(lang).map((p) => p.id),
+    ]) {
       const url = pathFor(lang, key)
       await page.goto(url)
       if (key === 'demo') await page.waitForSelector('.counter:not([inert])', { timeout: 6500 })
-      for (const w of ['home', 'archive', 'policy', 'demo', 'traspasos'].includes(key)
+      for (const w of [
+        'home',
+        'archive',
+        'policy',
+        'demo',
+        'evolution',
+        'note-flutter-sqlite',
+        'traspasos',
+      ].includes(key)
         ? widths
         : [280, 768, 1440])
         await checkSize(w)
-      if (['home', 'archive', 'policy', 'demo', 'traspasos'].includes(key)) {
+      if (
+        ['home', 'archive', 'policy', 'demo', 'evolution', 'note-flutter-sqlite', 'traspasos'].includes(key)
+      ) {
         for (const w of [1366, 390]) {
           await checkSize(w)
           if (w === 390) await click('.theme')
@@ -124,6 +143,21 @@ try {
   const [download] = await Promise.all([page.waitForEvent('download'), click('.actions [download]')])
   assert.equal(download.suggestedFilename(), 'oscar-cruz-en.pdf')
   for (const lang of languages) {
+    await page.goto(pathFor(lang, 'evolution'))
+    const range = page.locator('.snapshots input')
+    await click('[data-version="100"]')
+    assert.equal(await range.inputValue(), '100')
+    await click('[data-version="50"]')
+    await range.press('ArrowRight')
+    assert.equal(await range.inputValue(), '51')
+    assert.equal(await range.getAttribute('aria-valuetext'), 'V1 51%, V2 49%')
+    await click('[data-version="0"]')
+    assert.equal(await range.inputValue(), '0')
+    assert.ok(
+      await page
+        .locator('.snapshots img')
+        .evaluateAll((images) => images.every((img) => img.naturalWidth > 0)),
+    )
     await page.goto(pathFor(lang, 'home'))
     await click('.featured .simulation a')
     await page.waitForURL('**' + pathFor(lang, 'demo'), { timeout: 4000 })
@@ -172,6 +206,9 @@ try {
     viewport: { width: 360, height: 740 },
   })
   for (const lang of languages) {
+    await staticPage.goto('http://127.0.0.1:' + port + pathFor(lang, 'evolution'))
+    assert.equal(await staticPage.locator('.snapshots img:visible').count(), 2)
+    assert.equal(await staticPage.locator('.version-bar').isVisible(), false)
     await staticPage.goto('http://127.0.0.1:' + port + pathFor(lang, 'demo'))
     assert.ok(await staticPage.locator('.story').isVisible())
     assert.ok(await staticPage.locator('noscript p').isVisible())

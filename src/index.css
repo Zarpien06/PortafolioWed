@@ -192,7 +192,6 @@ nav,
 .lang-list a,
 .card-title,
 .degree,
-.lab summary,
 .more summary,
 .note {
   display: flex;
@@ -686,23 +685,8 @@ nav a[aria-current]::after {
 .lab h3 {
   margin-top: 1rem;
 }
-.lab summary,
 .more summary {
   font-weight: 600;
-}
-.lab summary {
-  justify-content: space-between;
-  min-height: 3.4rem;
-  padding: 0.85rem 0;
-}
-.lab details {
-  border-bottom: 1px solid var(--line);
-}
-.lab details p {
-  padding-bottom: 1rem;
-}
-.lab details[open] svg {
-  transform: rotate(45deg);
 }
 .degree {
   padding: 1.6rem;
@@ -901,7 +885,7 @@ footer a:last-child {
   margin-top: 0.25rem;
 }
 @media (hover: hover) {
-  :is(nav a, .socials a, .language summary, .lang-list a, footer a, .lab summary, .related a, .back):hover {
+  :is(nav a, .socials a, .language summary, .lang-list a, footer a, .related a, .back):hover {
     color: var(--accent);
   }
   .icon-btn:hover,

@@ -17,16 +17,13 @@ import {
   Github,
   Globe,
   GraduationCap,
-  Layers,
   Linkedin,
   Mail,
   MapPin,
   Menu,
   Moon,
-  Plus,
   CirclePlay,
   Search,
-  Server,
   ShieldCheck,
   Smartphone,
   Sun,
@@ -43,6 +40,9 @@ import {
   siGit,
 } from 'simple-icons'
 import Demo from './Demo.jsx'
+import Evolution, { JourneyLink } from './Evolution.jsx'
+import Note, { Flow } from './Note.jsx'
+import { notes } from './notes.js'
 import Artwork from './Artwork.jsx'
 import {
   links,
@@ -78,6 +78,14 @@ function Brand({ lang }) {
 function Header({ lang, page, t }) {
   const other = alternate(lang)
   const onHome = page === 'home'
+  const section =
+    page === 'evolution'
+      ? 'experience'
+      : page.startsWith('note-')
+        ? 'skills'
+        : ['404', 'policy'].includes(page)
+          ? null
+          : 'projects'
   const nav = [
     ['home', t('Inicio', 'Home')],
     ['projects', t('Proyectos', 'Projects')],
@@ -98,11 +106,7 @@ function Header({ lang, page, t }) {
             <a
               key={id}
               data-section={id}
-              aria-current={
-                (onHome ? id === 'home' : page !== '404' && page !== 'policy' && id === 'projects')
-                  ? 'location'
-                  : undefined
-              }
+              aria-current={(onHome ? id === 'home' : id === section) ? 'location' : undefined}
               href={href(id)}
             >
               {name}
@@ -215,7 +219,15 @@ function Hero({ lang, t, data }) {
             <span>+</span>
             <span>+</span>
           </div>
-          <img src="/oscar.webp" width="1536" height="1024" alt="" fetchPriority="high" />
+          <img
+            src="/oscar.webp"
+            srcSet="/oscar-720.webp 720w, /oscar.webp 1536w"
+            sizes="(max-width:740px) 90vw, (max-width:1360px) 46vw, 614px"
+            width="1536"
+            height="1024"
+            alt=""
+            fetchPriority="high"
+          />
         </div>
       </div>
     </section>
@@ -342,6 +354,27 @@ function Projects({ list, t, lang, all = false }) {
           </article>
         ))}
       </div>
+      {!all && (
+        <div className="public-work">
+          <h3>{t('Proyectos públicos', 'Public projects')}</h3>
+          {['leyya', 'nexus', 'darkhold'].map((key) => {
+            const p = list.find((item) => item.id === key)
+            const name = key === 'leyya' ? 'LeyYa Colombia' : p.title
+            return (
+              <div key={key}>
+                <External href={p.demo}>
+                  {name} <ArrowUpRight size={16} />
+                </External>
+                {p.repo && (
+                  <External href={links.github + '/' + p.repo} aria-label={'GitHub · ' + name}>
+                    <Github size={17} />
+                  </External>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
     </section>
   )
 }
@@ -358,6 +391,7 @@ function Experience({ data, t, lang, list }) {
           <ArrowDownToLine size={18} />
           {t('Hoja de vida en PDF', 'Résumé in PDF')}
         </a>
+        <JourneyLink t={t} lang={lang} />
       </div>
       <div className="timeline">
         {data.jobs.map((job) => (
@@ -388,8 +422,8 @@ function Experience({ data, t, lang, list }) {
   )
 }
 
-function Skills({ data, t }) {
-  const icons = [CodeXml, Server, Smartphone, Database, Layers, ShieldCheck]
+function Skills({ data, t, lang, list }) {
+  const icons = [Smartphone, CodeXml, Database]
   return (
     <section id="skills" className="wrap section">
       <h2>
@@ -409,7 +443,7 @@ function Skills({ data, t }) {
         )}
       </div>
       <div className="skills">
-        {data.skills.map(([name, desc], i) => {
+        {data.focus.map(([name, desc, id], i) => {
           const Icon = icons[i]
           return (
             <div key={name}>
@@ -418,21 +452,37 @@ function Skills({ data, t }) {
                 {name}
               </h3>
               <p>{desc}</p>
+              <a href={pathFor(lang, id)} className="text-link">
+                {list.find((p) => p.id === id).title} <ArrowRight size={16} />
+              </a>
             </div>
           )
         })}
       </div>
-      <div className="split lab">
-        <h3>{t('Lo que investigo', 'What I explore')}</h3>
-        <div>
-          {data.lab.map(([name, text]) => (
-            <details key={name}>
-              <summary>
-                {name}
-                <Plus size={18} />
-              </summary>
+      <details className="toolbox">
+        <summary>
+          {t('Todas las tecnologías y herramientas', 'All technologies and tools')} <ChevronDown size={17} />
+        </summary>
+        <div className="skills">
+          {data.skills.map(([name, text]) => (
+            <div key={name}>
+              <h3>{name}</h3>
               <p>{text}</p>
-            </details>
+            </div>
+          ))}
+        </div>
+      </details>
+      <div className="split lab" id="notes">
+        <h3>{t('Notas técnicas', 'Technical notes')}</h3>
+        <div>
+          {notes(lang).map((note) => (
+            <a key={note.id} href={pathFor(lang, note.id)} className="note-link">
+              <span>
+                <small>{note.tag}</small>
+                {note.title}
+              </span>
+              <ArrowRight size={19} />
+            </a>
           ))}
         </div>
       </div>
@@ -600,10 +650,11 @@ function CaseStudy({ t, lang, page, list }) {
         </div>
       </div>
       <div className="story">
-        <h2>{t('El problema', 'The problem')}</h2>
+        <h2>{t('El reto', 'The challenge')}</h2>
         <p>{p.problem}</p>
-        <h2>{t('Mi aporte', 'My contribution')}</h2>
+        <h2>{t('Qué hice y por qué', 'What I did and why')}</h2>
         <p>{p.approach}</p>
+        {p.id === 'traspasos' && <Flow t={t} />}
         {p.design && (
           <>
             <h2>{t('Cómo se sincronizan las ventas', 'How sales sync')}</h2>
@@ -620,6 +671,16 @@ function CaseStudy({ t, lang, page, list }) {
               'Internal project. The illustration is a mockup with sample data.',
             )}
           </p>
+        )}
+        {['traspasos', 'pos', 'datafono'].includes(p.id) && (
+          <div className="related">
+            <a href={pathFor(lang, p.id === 'traspasos' ? 'note-flutter-sqlite' : 'note-qa')}>
+              {p.id === 'traspasos'
+                ? t('Cómo funciona la sincronización', 'How synchronization works')
+                : t('Cómo pruebo una demo', 'How I test a demo')}{' '}
+              <ArrowRight size={15} />
+            </a>
+          </div>
         )}
         {p.related && p.related !== next.id && (
           <div className="related">
@@ -687,6 +748,10 @@ export default function App({ lang, page, list }) {
           </>
         ) : page === 'archive' ? (
           <Projects {...props} all />
+        ) : page === 'evolution' ? (
+          <Evolution {...props} />
+        ) : page.startsWith('note-') ? (
+          <Note {...props} />
         ) : page === 'demo' ? (
           <Demo {...props} />
         ) : page === 'policy' ? (
@@ -709,6 +774,7 @@ export default function App({ lang, page, list }) {
       <footer>
         <div className="wrap">
           <span>© 2026 Oscar Cruz</span>
+          <a href={pathFor(lang, 'evolution')}>{t('Mi evolución', 'My journey')}</a>
           <a href={policy(lang)}>{t('Privacidad y uso', 'Privacy and use')}</a>
           <a href="#top">
             {t('Volver arriba', 'Back to top')}

@@ -31,6 +31,14 @@ npm run preview
 - `npm run test:browser` usa la última compilación en el puerto 4187 para Chromium. Para Firefox o WebKit, define la variable de entorno `BROWSER` como `firefox` o `webkit` y vuelve a ejecutar la misma prueba. Usan los puertos 4191 y 4192. Comprueba anchos de pantalla, navegación, cambio de tema e idioma, teclado, filtros, copia del correo y descarga del CV. También ejecuta reglas automáticas de accesibilidad con axe. Se puede indicar un Chromium local mediante `CHROMIUM_PATH`.
 - Las pruebas automáticas se complementan con revisión visual y navegación manual.
 
+## De la V1 a la V2
+
+La tarjeta **Mi evolución** en Experiencia abre `/evolucion/` o `/en/journey/`. La primera portada se reconstruyó a partir del código del 9 de septiembre de 2025, sin la edad ni los datos de contacto. La segunda muestra el rediseño de diciembre de 2026. Las capturas en español son históricas. La cronología y los textos alternativos están en los dos idiomas.
+
+Usa los botones V1 y V2 para ver una portada completa. El botón Comparar centra el separador. Se puede mover con el dedo, el ratón o las flechas del teclado. Sin JavaScript aparecen ambas imágenes seguidas. La tarjeta de la portada usa una miniatura independiente.
+
+Las tres notas técnicas en Habilidades explican la sincronización con Flutter y SQLite, la revisión de documentación con IA local y las comprobaciones antes de publicar una demo. Los ejemplos usan datos ficticios.
+
 ## Simulador de punto de venta
 
 Abre `/demo/pos/` o `/en/demo/pos/` en el servidor local o en el despliegue. Selecciona Cumbre, registra la venta, conecta la caja y reenvía el recibo. También puedes registrar varias ventas antes de conectarte. Comprueba los contadores de pendientes y sincronizadas.
@@ -44,6 +52,8 @@ El ejemplo funciona en memoria, con títulos y precios ficticios. El interruptor
 | `src/content.js` | Perfil, experiencia, enlaces públicos, credenciales y avisos de privacidad |
 | `src/projects.js` | Catálogo en dos idiomas. Los tres primeros proyectos aparecen en la portada y en el CV |
 | `src/App.jsx` y `src/Artwork.jsx` | Componentes de página e ilustraciones SVG |
+| `src/Evolution.jsx` y `src/journey.css` | Cronología, comparación de portadas y estilos de las notas |
+| `src/notes.js` y `src/Note.jsx` | Notas técnicas en ambos idiomas y flujo de sincronización |
 | `src/Demo.jsx`, `src/Books.jsx` y `src/demo.css` | Simulador, portadas de libros y estilos |
 | `src/register.js` y `src/demo.js` | Reglas del ejemplo y controles del navegador |
 | `src/index.css` | Temas, tipografía, diseño adaptable y preferencias de movimiento |
@@ -59,6 +69,8 @@ Para agregar un proyecto, usa un identificador estable, escribe ambas versiones 
 Netlify ejecuta `npm run build` y publica `dist/`. React genera el HTML en la compilación y Vite prepara los recursos. Las páginas se leen sin ejecutar JavaScript. Cada proyecto cuenta con su propia URL y enlaces a la versión equivalente en el otro idioma. Las vistas previas de Netlify llevan `noindex`. La dirección de las imágenes para redes y los enlaces del PDF se adapta a `DEPLOY_PRIME_URL` durante la revisión. Las URL canónicas y el sitemap apuntan al sitio de producción.
 
 El dominio de producción se define en `src/content.js` y se referencia en `public/robots.txt` y en el CV. Se conservan los métodos de verificación de Google. Tras publicar, revisa las URL principales y el mapa [sitemap.xml](https://oscarcruzdev.netlify.app/sitemap.xml) en las consolas de búsqueda. La verificación del dominio es independiente de la analítica de visitantes.
+
+El generador también crea `/llms.txt` como índice opcional de lectura. Para comprobar la visibilidad tras el lanzamiento, revisa la indexación de las dos portadas, un proyecto y una nota. Compara consultas, impresiones y clics a lo largo del tiempo. Las vistas previas deben conservar `noindex` y cada versión pública debe apuntar a su propia URL canónica.
 
 ## Recursos y privacidad
 

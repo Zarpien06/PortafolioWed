@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { PDFDocument } from 'pdf-lib'
 import { languages, pathFor, site, cv, certificates } from '../src/content.js'
+import { notes } from '../src/notes.js'
 import { getProjects } from '../src/projects.js'
 
 const read = (path) => readFileSync('dist' + path, 'utf8')
@@ -12,7 +13,15 @@ const origin = preview && process.env.DEPLOY_PRIME_URL ? new URL(process.env.DEP
 
 for (const lang of languages) {
   const projects = getProjects(lang)
-  for (const key of ['home', 'archive', 'policy', 'demo', ...projects.map((p) => p.id)]) {
+  for (const key of [
+    'home',
+    'archive',
+    'policy',
+    'demo',
+    'evolution',
+    ...notes(lang).map((n) => n.id),
+    ...projects.map((p) => p.id),
+  ]) {
     const url = pathFor(lang, key)
     assert(!routes.has(url))
     routes.set(url, { lang, key, html: read(url + 'index.html') })
@@ -57,6 +66,10 @@ test('Pages have complete initial HTML, matching language alternates and working
     assert.ok(html.includes('property="og:url" content="' + origin + url + '"'))
     assert.ok(existsSync('dist' + new URL(card).pathname))
     assert.ok(html.includes('property="og:image" content="' + card + '"'))
+    if (key.startsWith('note-')) {
+      assert.equal(data.mainEntity['@type'], 'TechArticle')
+      assert.equal(data.mainEntity.inLanguage, lang)
+    }
     if (key === 'demo') {
       assert.equal(data.mainEntity['@type'], 'WebApplication')
       assert.equal(data.mainEntity.about.url, site + pathFor(lang, 'pos'))
@@ -121,4 +134,21 @@ test('Icons have the required dimensions for the manifest and bookmarks', () => 
     assert.equal(bytes.readUInt32BE(16) + 'x' + bytes.readUInt32BE(20), sizes)
   }
   assert.equal(readFileSync('dist/favicon.ico').readUInt16LE(4), 3)
+})
+
+test('Comparison media and the optional reading guide reference public pages', () => {
+  for (const version of ['1', '2'])
+    for (const size of ['', '-mobile']) {
+      const path = '/v' + version + size + '.webp'
+      assert(existsSync('dist' + path))
+      for (const lang of languages) assert(routes.get(pathFor(lang, 'evolution')).html.includes(path))
+    }
+  const guide = read('/llms.txt')
+  for (const lang of languages)
+    for (const { id } of notes(lang)) assert(guide.includes(site + pathFor(lang, id)))
+  for (const [, ref] of guide.matchAll(/\]\((https?:[^)]+)\)/g)) {
+    const target = new URL(ref)
+    assert.equal(target.origin, site)
+    assert(routes.has(target.pathname))
+  }
 })

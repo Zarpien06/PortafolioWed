@@ -17,22 +17,24 @@ export const pathFor = (lang, key) => {
   if (key === 'home') return home(lang)
   if (key === 'archive') return archive(lang)
   if (key === 'policy') return policy(lang)
+  if (key === 'evolution') return lang === 'es' ? '/evolucion/' : '/en/journey/'
+  if (key.startsWith('note-')) return (lang === 'es' ? '/notas/' : '/en/notes/') + key.slice(5) + '/'
   if (key === 'demo') return home(lang) + 'demo/pos/'
   if (key === '404') return '/404.html'
   return archive(lang) + key + '/'
 }
 
 export const certificates = [
+  ['Calidad en el desarrollo de software', 'SENA', '2026-10'],
   ['Junior Cybersecurity Analyst Career Path', 'Cisco', '2026-12'],
   ['Data Analytics Essentials', 'Cisco', '2026-12'],
+  ['Introduction to Modern AI', 'Cisco', '2026-12'],
   ['Introduction to Data Science', 'Cisco', '2026-12'],
   ['Cyber Threat Management', 'Cisco', '2026-12'],
-  ['Introduction to Modern AI', 'Cisco', '2026-12'],
   ['Network Defense', 'Cisco', '2026-12'],
   ['Endpoint Security', 'Cisco', '2026-11'],
   ['Introduction to Cybersecurity', 'Cisco Networking Academy', '2026-11'],
   ['AI + FOUNDATION', 'Intelligent Training', '2026-11'],
-  ['Calidad en el desarrollo de software', 'SENA', '2026-10'],
   ['Crear un sitio web con WordPress. Alojamiento y subdominio gratuitos', 'Guided Projects', '2024-01'],
   ['Análisis del rendimiento de la empresa mediante ratios', 'Guided Projects', '2024-01'],
 ]
@@ -42,8 +44,8 @@ export function profile(lang) {
   return {
     role: t('Desarrollador Full Stack', 'Full Stack Developer'),
     intro: t(
-      'En Grupo Planeta desarrollo aplicaciones web y móviles con React, Flutter y Python para gestionar inventarios y ventas en ferias del libro.',
-      'At Grupo Planeta, I build web and mobile apps with React, Flutter and Python to manage inventory and sales at book fairs.',
+      'En Grupo Planeta desarrollo aplicaciones con React, Flutter y Python. Para la FILBo creé una app que permite trasladar libros entre stands incluso sin conexión.',
+      'I build apps with React, Flutter and Python at Grupo Planeta. For the Bogotá International Book Fair, I built an app to transfer books between stands, even offline.',
     ),
     degree: t(
       'Tecnólogo en Análisis y Desarrollo de Software',
@@ -64,7 +66,7 @@ export function profile(lang) {
       {
         role: t('Practicante de sistemas', 'IT Intern'),
         company: 'Grupo Planeta',
-        date: t('Ene 2026 – Jul 2026', 'Jan 2026 – Jul 2026'),
+        date: t('Ene – jul 2026 · 7 meses', 'Jan – Jul 2026 · 7 months'),
         text: t(
           'Desarrollé la app de traspasos para la FILBo. En la app del datáfono en Flutter ajusté promociones, validaciones de pagos con tarjeta y sincronización. También automaticé informes de cartera para Colombia y Perú.',
           'I built a stock transfer app for the Bogotá International Book Fair. I updated promotion rules, card payment checks and synchronization in the Flutter payment terminal app, and automated receivables reports for Colombia and Peru.',
@@ -83,7 +85,10 @@ export function profile(lang) {
       },
     ],
     skills: [
-      ['Frontend', 'React · TypeScript · JavaScript · HTML5 · CSS3 · Tailwind CSS · Vite · Inertia.js · ECharts'],
+      [
+        'Frontend',
+        'React · TypeScript · JavaScript · HTML5 · CSS3 · Tailwind CSS · Vite · Inertia.js · ECharts',
+      ],
       ['Backend', 'Python · Flask · FastAPI · Node.js · PHP · Laravel · C# · .NET · REST'],
       [t('Desarrollo móvil', 'Mobile development'), 'Flutter · Dart · Riverpod · SQLite · Offline-first'],
       [
@@ -99,27 +104,30 @@ export function profile(lang) {
         'UML · IEEE 830 · 3NF · Postman · Gitleaks · StarUML · Visual Paradigm · Trello',
       ],
     ],
-    lab: [
+    focus: [
       [
-        t('IA local para documentar código', 'Local AI for code documentation'),
+        t('Aplicaciones sin conexión', 'Offline apps'),
         t(
-          'Exploro cómo usar Qwen con Ollama para redactar una primera explicación de una función. Comparo la respuesta con las entradas, las salidas y los errores que veo en las pruebas antes de incorporarla a la documentación.',
-          'I use Qwen with Ollama to draft an explanation of a function. Before adding it to the documentation, I check the draft against the inputs, outputs and errors I observe in tests.',
+          'Uso Flutter y SQLite para guardar movimientos de inventario cuando falla la red y sincronizarlos después.',
+          'I use Flutter and SQLite to record inventory changes during outages and sync them later.',
         ),
+        'traspasos',
       ],
       [
-        t('Sincronización sin conexión estable', 'Syncing over unreliable connections'),
+        t('Sistemas de venta', 'Point of sale'),
         t(
-          'En una feria, dos toques en «Confirmar» o una respuesta tardía pueden duplicar un movimiento. Trabajo con colas locales, estados visibles y pruebas de reconexión para que el operador sepa qué quedó guardado y qué falta por enviar.',
-          'At a book fair, two taps on Confirm or a delayed response can duplicate a transfer. I work with local queues, visible states and reconnection tests so staff can see what was saved and what still needs to sync.',
+          'Integro la interfaz de caja en React con Laravel y un agente en C# que conecta los periféricos.',
+          'I connect a React checkout interface to Laravel and a C# agent that handles checkout hardware.',
         ),
+        'pos',
       ],
       [
-        t('Seguridad y calidad en el desarrollo', 'Security and software quality'),
+        t('Automatización de informes', 'Report automation'),
         t(
-          'Combino pruebas funcionales, revisión de permisos por rol y controles con Gitleaks para evitar que datos sensibles terminen en el código publicado. También estudio monitoreo defensivo de equipos.',
-          'I combine functional tests, role reviews and Gitleaks checks to keep sensitive data out of published code. I also study defensive endpoint monitoring.',
+          'Con Python y SQL preparo informes de cartera y compruebo que los saldos coincidan antes del cierre.',
+          'I use Python and SQL to prepare receivables reports and check balances before month-end close.',
         ),
+        'cartera',
       ],
     ],
   }

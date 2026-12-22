@@ -67,10 +67,18 @@ if (document.querySelector('.hero')) {
       a.hash = active ? links[active].hash : ''
     })
   }
-  markCurrent()
-  window.addEventListener('scroll', markCurrent, { passive: true })
-  window.addEventListener('resize', markCurrent)
-  window.addEventListener('pageshow', markCurrent)
+  let scheduled = false
+  function scheduleMark() {
+    if (scheduled) return
+    scheduled = true
+    requestAnimationFrame(() => {
+      scheduled = false
+      markCurrent()
+    })
+  }
+  window.addEventListener('scroll', scheduleMark, { passive: true })
+  window.addEventListener('resize', scheduleMark)
+  window.addEventListener('pageshow', scheduleMark)
 
   const button = document.querySelector('.copy')
   const status = document.querySelector('.copy-status')
@@ -144,3 +152,35 @@ if (search) {
 }
 
 if (document.querySelector('.pos-demo')) import('./demo.js')
+
+const compare = document.querySelector('.compare')
+if (compare) {
+  const range = compare.querySelector('input')
+  const buttons = compare.querySelectorAll('[data-version]')
+  function reveal() {
+    const percent = range.valueAsNumber
+    compare.style.setProperty('--v1', percent + '%')
+    compare.classList.toggle('full-version', percent === 100 || percent === 0)
+    range.setAttribute('aria-valuetext', 'V1 ' + percent + '%, V2 ' + (100 - percent) + '%')
+    for (const b of buttons)
+      b.setAttribute(
+        'aria-pressed',
+        String(
+          b.dataset.version === '50' ? percent > 0 && percent < 100 : Number(b.dataset.version) === percent,
+        ),
+      )
+  }
+  range.addEventListener('input', reveal)
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      range.value = b.dataset.version
+      reveal()
+    }),
+  )
+  if (matchMedia('(max-width:550px)').matches) range.value = '0'
+  reveal()
+  compare.classList.add('ready')
+  compare.querySelectorAll('[hidden]').forEach((e) => {
+    e.hidden = false
+  })
+}

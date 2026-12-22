@@ -16,6 +16,7 @@ import {
   cv,
 } from '../src/content.js'
 import { getProjects } from '../src/projects.js'
+import { notes } from '../src/notes.js'
 import { resume } from './resume.js'
 
 const dev = process.argv.includes('--dev')
@@ -28,11 +29,16 @@ const routes = []
 function meta(lang, key, list) {
   const t = translator(lang)
   const data = profile(lang)
+  const note = notes(lang).find((n) => n.id === key)
   const project = list.find((p) => p.id === key)
   const url = site + pathFor(lang, key)
   const alt = alternate(lang)
   const titles = {
     home: 'Oscar Cruz | ' + data.role + t(' en Bogotá, Colombia', ' in Bogotá, Colombia'),
+    evolution: t(
+      'Del SENA a Grupo Planeta | Evolución de Oscar Cruz',
+      'From SENA to Grupo Planeta | Oscar Cruz’s journey',
+    ),
     archive: t('Proyectos de software', 'Software projects') + ' | Oscar Cruz',
     demo: t('Demo de punto de venta sin conexión | Oscar Cruz', 'Offline point of sale demo | Oscar Cruz'),
     policy: t('Privacidad y uso', 'Privacy and use') + ' | Oscar Cruz',
@@ -42,6 +48,10 @@ function meta(lang, key, list) {
     home: t(
       'Oscar Cruz, desarrollador full stack en Bogotá. Aplicaciones web y móviles con React, Flutter y Python. Experiencia en Grupo Planeta y formación en el SENA.',
       'Oscar Cruz, full stack developer in Bogotá. Web and mobile applications with React, Flutter and Python. Work at Grupo Planeta and software training at SENA.',
+    ),
+    evolution: t(
+      'Compara las dos versiones del portafolio de Oscar Cruz, desde su formación en el SENA y siete meses de práctica hasta su trabajo en Grupo Planeta.',
+      'Compare two versions of Oscar Cruz’s portfolio, from studying at SENA through a seven-month internship to his current role at Grupo Planeta.',
     ),
     archive: t(
       'Proyectos de Oscar Cruz en desarrollo web, aplicaciones móviles y automatización de datos. Explora el problema y la solución de cada proyecto.',
@@ -58,7 +68,8 @@ function meta(lang, key, list) {
     404: t('Esta página no existe.', 'This page does not exist.'),
   }
   const title =
-    titles[key] || (project.seoTitle || project.title + t(' · Proyecto', ' · Project')) + ' | Oscar Cruz'
+    titles[key] ||
+    (note?.title || project.seoTitle || project.title + t(' · Proyecto', ' · Project')) + ' | Oscar Cruz'
   const interactive = key === 'demo' || project?.simulation
   const cardImage = assetOrigin + (interactive ? '/demo-' : '/social-') + lang + '.jpg'
   const imageAlt = interactive
@@ -67,7 +78,7 @@ function meta(lang, key, list) {
         'Offline book sale simulator by Oscar Cruz',
       )
     : 'Oscar Cruz · ' + data.role
-  const desc = descriptions[key] || project.summary
+  const desc = descriptions[key] || note?.intro || project.summary
   const website = {
     '@type': 'WebSite',
     '@id': site + '/#website',
@@ -119,6 +130,18 @@ function meta(lang, key, list) {
     inLanguage: lang,
     isPartOf: website,
     primaryImageOfPage: { '@type': 'ImageObject', url: cardImage, width: 1200, height: 630 },
+    ...(note && {
+      mainEntity: {
+        '@type': 'TechArticle',
+        headline: note.title,
+        description: note.intro,
+        inLanguage: lang,
+        author: person,
+        url,
+        mainEntityOfPage: url,
+      },
+    }),
+    ...(key === 'evolution' && { about: person }),
     ...(key === 'demo' && {
       mainEntity: {
         '@type': 'WebApplication',
@@ -199,7 +222,7 @@ function meta(lang, key, list) {
       )}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={desc} />
-      <meta property="og:type" content={key === 'home' ? 'profile' : 'website'} />
+      <meta property="og:type" content={note ? 'article' : key === 'home' ? 'profile' : 'website'} />
       <meta property="og:site_name" content="Oscar Cruz" />
       <meta property="og:url" content={assetOrigin + pathFor(lang, key)} />
       <meta property="og:locale" content={locale(lang)} />
@@ -236,7 +259,15 @@ if (!template.includes('<!--content-->') || !template.includes('<!--head-->'))
   throw Error('Missing HTML slot')
 for (const lang of languages) {
   const list = getProjects(lang)
-  const keys = ['home', 'archive', 'policy', 'demo', ...list.map((p) => p.id)]
+  const keys = [
+    'home',
+    'archive',
+    'policy',
+    'demo',
+    'evolution',
+    ...notes(lang).map((n) => n.id),
+    ...list.map((p) => p.id),
+  ]
   if (lang === 'es') keys.push('404')
   for (const key of keys) {
     const route = pathFor(lang, key)
@@ -275,6 +306,22 @@ await writeFile(
       .join('\n') +
     '\n</urlset>\n',
 )
+// A small, optional reading guide generated from the same public content as the HTML.
+const guide = ['# Oscar Cruz', '', '> ' + profile('es').intro, '']
+for (const lang of languages) {
+  const t = translator(lang)
+  guide.push('## ' + t('Español', 'English'), '')
+  const entries = [
+    ['home', profile(lang).role],
+    ['evolution', t('Mi evolución', 'My journey')],
+    ['archive', t('Proyectos', 'Projects')],
+    ['demo', t('Simulador de punto de venta', 'Point of sale demo')],
+    ...notes(lang).map((n) => [n.id, n.title]),
+  ]
+  for (const [key, title] of entries) guide.push('- [' + title + '](' + site + pathFor(lang, key) + ')')
+  guide.push('')
+}
+await writeFile('dist/llms.txt', guide.join('\n'))
 console.log(routes.length + ' static pages + 404 + 2 PDFs')
 if (dev) {
   const server = await preview({ appType: 'mpa', preview: { port: 5173 } })
